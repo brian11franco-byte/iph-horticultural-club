@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intan Green Canopy - Interactive Garden Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF8F5 !important;
+            background-image: radial-gradient(rgba(18, 18, 18, 0.15) 1.5px, transparent 1.5px) !important;
+            background-size: 24px 24px !important;
+            color: #121212 !important;
+            min-height: 100vh;
+        }
+        
+        /* General resets and color overrides for light mode */
+        header.glass-panel, main, section, div, nav, table, tr, td, th, h1, h2, h3, h4, h5, h6, p, span, strong, label, input, select {
+            color: #121212 !important;
+        }
+
+        .glass-panel, 
+        .glass-card, 
+        [class*="bg-slate-900"],
+        [class*="bg-slate-950"],
+        [class*="bg-emerald-950"],
+        [class*="bg-teal-950"],
+        [class*="bg-emerald-500/10"],
+        [class*="bg-emerald-500/20"] {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            border: 2px solid #121212 !important;
+            box-shadow: 4px 4px 0px #121212 !important;
+            border-radius: 4px !important;
+            color: #121212 !important;
+            opacity: 1 !important;
+        }
+        
+        .glass-panel {
+            box-shadow: 5px 5px 0px #121212 !important;
+        }
+        
+        .glass-card:hover, .glass-panel:hover {
+            transform: translate(-1px, -1px) !important;
+            box-shadow: 6px 6px 0px #121212 !important;
+        }
+        
+        /* Blueprint SVG Container styling */
+        [class*="bg-slate-950/60"] {
+            background-color: #ffffff !important;
+            border: 2px solid #121212 !important;
+            box-shadow: 3px 3px 0px #121212 !important;
+            border-radius: 4px !important;
+        }
+        
+        /* Style grid lines in SVG for visibility on white bg */
+        #master-grid path, #aquaponics-grid path, #crops-grid path, #drip-grid path {
+            stroke: rgba(18, 18, 18, 0.08) !important;
+        }
+        
+        svg text {
+            fill: #121212 !important;
+            text-shadow: none !important;
+        }
+        
+        svg line, svg rect, svg path, svg circle {
+            stroke-width: 2px !important;
+        }
+        
+        /* Adjust active state fills */
+        svg g rect[class*="fill-sky-500"], 
+        svg g rect[class*="fill-emerald-500"],
+        svg g rect[class*="fill-purple-500"] {
+            fill: #ffffff !important;
+        }
+        
+        /* Styling the navbar & navigation buttons */
+        nav.no-print {
+            background: #ffffff !important;
+            border: 2.5px solid #121212 !important;
+            box-shadow: 4px 4px 0px #121212 !important;
+            padding: 0.5rem !important;
+            border-radius: 6px !important;
+        }
+        
+        .tab-btn, .view-tab-btn, button {
+            border: 2px solid #121212 !important;
+            box-shadow: 2px 2px 0px #121212 !important;
+            border-radius: 4px !important;
+            background: #ffffff !important;
+            color: #121212 !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            transition: all 0.15s ease !important;
+        }
+        
+        /* Active nav tabs */
+        .tab-btn[class*="bg-gradient"], 
+        .tab-btn.bg-emerald-500, 
+        .view-tab-btn.bg-emerald-500,
+        button.bg-emerald-500,
+        button.bg-emerald-600 {
+            background: #22d3ee !important;
+            box-shadow: 1px 1px 0px #121212 !important;
+            transform: translate(1px, 1px) !important;
+        }
+        
+        .tab-btn:hover, .view-tab-btn:hover, button:hover {
+            transform: translate(-1px, -1px) !important;
+            box-shadow: 3.5px 3.5px 0px #121212 !important;
+            background-color: #fbbf24 !important;
+            color: #121212 !important;
+        }
+        
+        .tab-btn:active, .view-tab-btn:active, button:active {
+            transform: translate(2px, 2px) !important;
+            box-shadow: 0.5px 0.5px 0px #121212 !important;
+        }
+        
+        /* Form Inputs & Sliders styling */
+        input[type="range"] {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            background: #ffffff !important;
+            border: 2px solid #121212 !important;
+            border-radius: 4px !important;
+            height: 12px !important;
+            box-shadow: 1.5px 1.5px 0px #121212 !important;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 20px !important;
+            height: 20px !important;
+            border-radius: 50% !important;
+            background: #22d3ee !important;
+            border: 2px solid #121212 !important;
+            box-shadow: 1.5px 1.5px 0px #121212 !important;
+            cursor: pointer !important;
+        }
+        
+        select, input[type="text"], input[type="number"] {
+            background: #ffffff !important;
+            border: 2px solid #121212 !important;
+            border-radius: 4px !important;
+            padding: 0.25rem 0.5rem !important;
+            box-shadow: 1.5px 1.5px 0px #121212 !important;
+            color: #121212 !important;
+        }
+        
+        /* Table overrides */
+        table {
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+        }
+        
+        tr {
+            border-bottom: 2px solid #121212 !important;
+        }
+        
+        th, td {
+            border-bottom: 1.5px solid #121212 !important;
+            border-right: 1.5px solid #121212 !important;
+            padding: 0.75rem 1rem !important;
+            color: #121212 !important;
+            background: #ffffff !important;
+        }
+        th {
+            background: #22d3ee !important;
+            font-weight: 800 !important;
+            border-bottom: 3px solid #121212 !important;
+        }
+        td:last-child, th:last-child {
+            border-right: none !important;
+        }
+        tr:last-child td {
+            border-bottom: none !important;
+        }
+        
+        /* Text gradient removals */
+        [class*="text-transparent"], 
+        [class*="bg-clip-text"], 
+        [class*="bg-gradient-to"] {
+            background: none !important;
+            -webkit-background-clip: border-box !important;
+            background-clip: border-box !important;
+            color: #121212 !important;
+            -webkit-text-fill-color: #121212 !important;
+        }
+        
+        /* Premium Print Stylesheet Integration */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                font-family: 'Times New Roman', serif;
+            }
+            header, .no-print, nav, button, .tab-btn, .view-tab-btn, input, select {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .glass-panel, .glass-card, .bg-slate-950\/60, .bg-slate-900, .bg-slate-950\/40 {
+                background: transparent !important;
+                border: 1px solid #111 !important;
+                color: black !important;
+                backdrop-filter: none !important;
+                box-shadow: none !important;
+            }
+            svg {
+                filter: invert(1) !important;
+                max-height: 320px !important;
+            }
+            h1, h2, h3, h4, strong, span, p {
+                color: black !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-100 overflow-x-hidden pb-12">
+
+    <!-- Header Section (Hidden during print) -->
+    <header class="w-full border-b border-white/10 px-6 py-4 glass-panel sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-seedling text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">INTAN GREEN CANOPY</h1>
+                    <p class="text-xs text-emerald-400/80 font-medium tracking-wide">SD INTAN PERMATA HATI • SURABAYA ECO-GARDEN SYSTEM</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-xl transition-all flex items-center gap-2 shadow-md shadow-emerald-500/10">
+                    <i class="fa-solid fa-print"></i> Print Proposal Documents
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        
+        <!-- Navigation Module Tabs (Hidden during print) -->
+        <nav class="flex flex-wrap gap-2 p-1 bg-white/5 border border-white/10 rounded-2xl mb-8 no-print">
+            <button onclick="switchTab('master')" id="tab-master" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md">
+                <i class="fa-solid fa-map"></i> Blueprints & Materials
+            </button>
+            <button onclick="switchTab('aquaponics')" id="tab-aquaponics" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                <i class="fa-solid fa-fish"></i> Aquaponics Nila
+            </button>
+            <button onclick="switchTab('crops')" id="tab-crops" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                <i class="fa-solid fa-layer-group"></i> Crop Shelf Planner
+            </button>
+            <button onclick="switchTab('irrigation')" id="tab-irrigation" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                <i class="fa-solid fa-droplet"></i> Drip Hydraulics
+            </button>
+            <button onclick="switchTab('pedagogy')" id="tab-pedagogy" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                <i class="fa-solid fa-graduation-cap"></i> Curriculum Map
+            </button>
+        </nav>
+
+        <!-- ========================================== -->
+        <!-- MODULE 1: MASTER BLUEPRINT PLAN & MATERIALS -->
+        <!-- ========================================== -->
+        <section id="panel-master" class="tab-panel space-y-6">
+            
+            <!-- Printed Header Block (Only visible on paper prints) -->
+            <div class="hidden print-only border-b-2 border-slate-900 pb-4 mb-6 text-slate-950">
+                <div class="text-center">
+                    <h1 class="text-2xl font-bold tracking-tight">SD INTAN PERMATA HATI SURABAYA</h1>
+                    <p class="text-sm font-semibold uppercase">Green Canopy Sustainable Aquaponics Project Proposal</p>
+                    <p class="text-xs italic mt-1 font-mono">Date Generated: May 2026 • Surabaya, Indonesia</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Interactive Canvas (Left & Middle Column) -->
+                <div class="lg:col-span-2 glass-panel p-6 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                            <div>
+                                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-drafting-compass text-emerald-400"></i> Engineering Blueprints Console
+                                </h2>
+                                <p class="text-xs text-slate-400">Select active views to examine specific structural layouts</p>
+                            </div>
+                            <!-- View Selector Tabs (Hidden during print) -->
+                            <div class="flex bg-slate-950/80 p-1 border border-white/10 rounded-xl no-print">
+                                <button onclick="setBlueprintView('overview')" id="btn-view-overview" class="view-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition-all">Overview Plan</button>
+                                <button onclick="setBlueprintView('elevation')" id="btn-view-elevation" class="view-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">Elevation Section</button>
+                                <button onclick="setBlueprintView('aqualoop')" id="btn-view-aqualoop" class="view-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">Plumbing Loop</button>
+                                <button onclick="setBlueprintView('shelfdetail')" id="btn-view-shelfdetail" class="view-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">Shelf Detail</button>
+                            </div>
+                        </div>
+
+                        <!-- Architectural Vector SVG Container -->
+                        <div class="bg-slate-950/60 border border-white/5 rounded-2xl p-4 flex justify-center items-center relative overflow-hidden">
+                            
+                            <!-- Blueprint View 1: Overview Master Plan -->
+                            <svg id="svg-view-overview" viewBox="0 0 800 500" class="w-full h-auto max-h-[480px]">
+                                <defs>
+                                    <pattern id="master-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="800" height="500" fill="url(#master-grid)" />
+
+                                <!-- Brick paving boundary lines -->
+                                <rect x="50" y="50" width="700" height="400" fill="rgba(112, 128, 144, 0.05)" stroke="rgba(56, 189, 248, 0.2)" stroke-width="2" stroke-dasharray="4 4" />
+                                <text x="60" y="440" fill="rgba(56, 189, 248, 0.4)" font-size="10" font-weight="bold">PAVING BOUNDARY (450cm x 380cm)</text>
+
+                                <!-- Boundary Brick Wall -->
+                                <rect x="30" y="30" width="740" height="20" fill="rgba(148, 163, 184, 0.2)" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1" />
+                                <text x="400" y="44" fill="rgba(148, 163, 184, 0.6)" font-size="10" text-anchor="middle" font-weight="bold">CONCRETE BOUNDARY WALL</text>
+                                
+                                <!-- Arched structure posts -->
+                                <line x1="100" y1="80" x2="700" y2="80" stroke="rgba(56, 189, 248, 0.4)" stroke-width="4" />
+                                <line x1="100" y1="420" x2="700" y2="420" stroke="rgba(56, 189, 248, 0.4)" stroke-width="4" />
+                                <line x1="100" y1="80" x2="100" y2="420" stroke="rgba(56, 189, 248, 0.3)" stroke-width="2" />
+                                <line x1="400" y1="80" x2="400" y2="420" stroke="rgba(56, 189, 248, 0.3)" stroke-width="2" />
+                                <line x1="700" y1="80" x2="700" y2="420" stroke="rgba(56, 189, 248, 0.3)" stroke-width="2" />
+                                <text x="110" y="75" fill="rgba(56, 189, 248, 0.5)" font-size="9" font-weight="bold">BLUE METAL ARCH FRAMEWAY</text>
+
+                                <!-- Main Fish Tank Zone -->
+                                <g id="master-zone-aquaponics" class="cursor-pointer group" onclick="highlightZone('aquaponics')">
+                                    <rect x="120" y="140" width="160" height="120" rx="8" fill="rgba(14, 165, 233, 0.15)" stroke="#0ea5e9" stroke-width="2" class="transition-all group-hover:fill-sky-500/20" />
+                                    <text x="200" y="195" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">NILA FISH TANK</text>
+                                    <text x="200" y="215" fill="#38bdf8" font-size="10" text-anchor="middle">360 Liters (Acrylic)</text>
+                                    <circle cx="200" cy="160" r="14" fill="#0ea5e9" class="animate-pulse" />
+                                    <text x="200" y="164" fill="#020617" font-size="10" font-weight="extrabold" text-anchor="middle">A</text>
+                                </g>
+
+                                <!-- Vertical Rack Tier A -->
+                                <g id="master-zone-rack-a" class="cursor-pointer group" onclick="highlightZone('rack-a')">
+                                    <rect x="360" y="140" width="310" height="120" rx="8" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="2" class="transition-all group-hover:fill-emerald-500/20" />
+                                    <text x="515" y="195" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">MAIN MULTI-TIER SHELF</text>
+                                    <text x="515" y="215" fill="#34d399" font-size="10" text-anchor="middle">Top: Tomatoes • Mid: Chilis • Bottom: Eggplants</text>
+                                    <circle cx="515" cy="160" r="14" fill="#10b981" />
+                                    <text x="515" y="164" fill="#020617" font-size="10" font-weight="extrabold" text-anchor="middle">B</text>
+                                </g>
+
+                                <!-- Irrigation Routing Lines -->
+                                <g id="master-zone-irrigation" class="cursor-pointer group" onclick="highlightZone('irrigation')">
+                                    <path d="M 200 140 Q 320 80 400 140 T 520 140" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="6 4" class="transition-all group-hover:stroke-rose-400" />
+                                    <circle cx="360" cy="110" r="14" fill="#f43f5e" />
+                                    <text x="360" y="114" fill="#020617" font-size="10" font-weight="extrabold" text-anchor="middle">C</text>
+                                </g>
+
+                                <!-- Secondary Support Stands / Waste composting -->
+                                <g id="master-zone-sustainability" class="cursor-pointer group" onclick="highlightZone('sustainability')">
+                                    <rect x="580" y="300" width="120" height="110" rx="8" fill="rgba(168, 85, 247, 0.15)" stroke="#a855f7" stroke-width="2" class="transition-all group-hover:fill-purple-500/20" />
+                                    <text x="640" y="350" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">ECO STATION</text>
+                                    <text x="640" y="370" fill="#c084fc" font-size="9" text-anchor="middle">Composting & Tools</text>
+                                    <circle cx="640" cy="320" r="14" fill="#a855f7" />
+                                    <text x="640" y="324" fill="#020617" font-size="10" font-weight="extrabold" text-anchor="middle">D</text>
+                                </g>
+                            </svg>
+
+                            <!-- Blueprint View 2: Side Elevation Section -->
+                            <svg id="svg-view-elevation" viewBox="0 0 800 500" class="w-full h-auto max-h-[480px] hidden">
+                                <rect width="800" height="500" fill="url(#master-grid)" />
+
+                                <!-- Floor Line -->
+                                <line x1="50" y1="420" x2="750" y2="420" stroke="rgba(255, 255, 255, 0.4)" stroke-width="4" />
+                                <text x="750" y="440" fill="rgba(255, 255, 255, 0.4)" font-size="10" text-anchor="end">BRICK PAVED FLOOR</text>
+
+                                <!-- Arched framework -->
+                                <path d="M 150 420 L 150 200 Q 150 80 400 80 Q 650 80 650 200 L 650 420" fill="none" stroke="#0ea5e9" stroke-width="6" />
+                                <text x="400" y="65" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">BLUE METALLIC SUPPORT ARCHWAY (HEIGHT: 240cm)</text>
+
+                                <!-- Shading mesh -->
+                                <path d="M 140 195 Q 140 70 400 70 Q 660 70 660 195" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-width="12" stroke-dasharray="4 2" />
+                                <text x="400" y="110" fill="rgba(255, 255, 255, 0.4)" font-size="10" text-anchor="middle">70% BLACK MESH SHADING CANOPY</text>
+
+                                <!-- Hanging Tomato pots -->
+                                <line x1="280" y1="80" x2="280" y2="150" stroke="rgba(255, 255, 255, 0.6)" stroke-width="2" />
+                                <rect x="250" y="150" width="60" height="40" rx="4" fill="rgba(239, 68, 68, 0.2)" stroke="#ef4444" stroke-width="2" />
+                                <text x="280" y="174" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">TOMATOES</text>
+
+                                <line x1="520" y1="80" x2="520" y2="150" stroke="rgba(255, 255, 255, 0.6)" stroke-width="2" />
+                                <rect x="490" y="150" width="60" height="40" rx="4" fill="rgba(239, 68, 68, 0.2)" stroke="#ef4444" stroke-width="2" />
+                                <text x="520" y="174" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">TOMATOES</text>
+
+                                <!-- Tiered Shelf silhouette -->
+                                <rect x="420" y="240" width="180" height="180" fill="none" stroke="#10b981" stroke-width="3" />
+                                <line x1="420" y1="300" x2="600" y2="300" stroke="#10b981" stroke-width="3" />
+                                <line x1="420" y1="360" x2="600" y2="360" stroke="#10b981" stroke-width="3" />
+                                <text x="510" y="230" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">3-TIER METAL SHELF</text>
+
+                                <!-- Fish Tank -->
+                                <rect x="180" y="300" width="180" height="120" rx="6" fill="rgba(14, 165, 233, 0.15)" stroke="#0ea5e9" stroke-width="3" />
+                                <text x="270" y="365" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">NILA FISH TANK</text>
+
+                                <!-- Dimensions indicators -->
+                                <line x1="150" y1="450" x2="650" y2="450" stroke="#a855f7" stroke-width="1.5" />
+                                <line x1="150" y1="445" x2="150" y2="455" stroke="#a855f7" stroke-width="1.5" />
+                                <line x1="650" y1="445" x2="650" y2="455" stroke="#a855f7" stroke-width="1.5" />
+                                <text x="400" y="470" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">WIDTH: 300cm</text>
+                            </svg>
+
+                            <!-- Blueprint View 3: Plumbing Flow -->
+                            <svg id="svg-view-aqualoop" viewBox="0 0 800 500" class="w-full h-auto max-h-[480px] hidden">
+                                <rect width="800" height="500" fill="url(#master-grid)" />
+
+                                <!-- Tank Outline -->
+                                <rect x="100" y="240" width="280" height="200" rx="8" fill="rgba(14, 165, 233, 0.08)" stroke="#0ea5e9" stroke-width="3" />
+                                <text x="240" y="340" fill="#0ea5e9" font-size="14" font-weight="black" text-anchor="middle">360L NILA TANK</text>
+                                
+                                <!-- Water line -->
+                                <path d="M 100 270 Q 170 265 240 270 T 380 270" fill="none" stroke="#38bdf8" stroke-width="2" />
+                                <rect x="102" y="271" width="276" height="167" fill="rgba(56, 189, 248, 0.05)" />
+
+                                <!-- Fish silhouettes -->
+                                <path d="M 150 310 C 170 300, 190 320, 210 310 L 220 320 L 220 300 Z" fill="#0ea5e9" opacity="0.6" />
+                                <path d="M 280 350 C 300 340, 320 360, 340 350 L 350 360 L 350 340 Z" fill="#0ea5e9" opacity="0.6" />
+
+                                <!-- Pump on Bottom corner -->
+                                <rect x="110" y="390" width="50" height="40" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="2" />
+                                <text x="135" y="414" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">PUMP</text>
+
+                                <!-- Water feed pipe running up -->
+                                <path d="M 135 390 L 135 120 L 460 120 L 460 150" fill="none" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />
+                                <text x="145" y="210" fill="#f43f5e" font-size="9" font-weight="bold" transform="rotate(-90 145 210)">FEED PIPE (25mm PVC)</text>
+
+                                <!-- Media Grow Tray -->
+                                <rect x="420" y="150" width="280" height="90" rx="6" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="3" />
+                                <text x="560" y="190" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">MEDIA GROW BED</text>
+
+                                <!-- Drainage lines returning water -->
+                                <path d="M 680 240 L 680 320 L 380 320" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-dasharray="5 3" />
+                                <text x="550" y="315" fill="#38bdf8" font-size="9" font-weight="bold">GRAVITY RETURN (50mm DRAIN)</text>
+                            </svg>
+
+                            <!-- Blueprint View 4: Detailed Shelf Front View -->
+                            <svg id="svg-view-shelfdetail" viewBox="0 0 800 500" class="w-full h-auto max-h-[480px] hidden">
+                                <rect width="800" height="500" fill="url(#master-grid)" />
+
+                                <!-- Steel Framework profiles -->
+                                <rect x="150" y="100" width="16" height="320" fill="rgba(148, 163, 184, 0.3)" stroke="#94a3b8" stroke-width="2" />
+                                <rect x="634" y="100" width="16" height="320" fill="rgba(148, 163, 184, 0.3)" stroke="#94a3b8" stroke-width="2" />
+
+                                <!-- Shelves -->
+                                <rect x="150" y="160" width="500" height="12" fill="rgba(148, 163, 184, 0.5)" />
+                                <rect x="150" y="270" width="500" height="12" fill="rgba(148, 163, 184, 0.5)" />
+                                <rect x="150" y="380" width="500" height="12" fill="rgba(148, 163, 184, 0.5)" />
+
+                                <!-- Top Tier Pots -->
+                                <g>
+                                    <rect x="220" y="120" width="50" height="40" rx="2" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" stroke-width="1.5" />
+                                    <rect x="375" y="120" width="50" height="40" rx="2" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" stroke-width="1.5" />
+                                    <rect x="530" y="120" width="50" height="40" rx="2" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" stroke-width="1.5" />
+                                    <text x="400" y="110" fill="#f87171" font-size="10" font-weight="extrabold" text-anchor="middle">TOP TIER: TOMATO CORES (32cm Pots)</text>
+                                </g>
+
+                                <!-- Middle Tier: Chilis -->
+                                <g>
+                                    <rect x="200" y="230" width="45" height="40" rx="2" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="1.5" />
+                                    <rect x="300" y="230" width="45" height="40" rx="2" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="1.5" />
+                                    <rect x="400" y="230" width="45" height="40" rx="2" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="1.5" />
+                                    <rect x="500" y="230" width="45" height="40" rx="2" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="1.5" />
+                                    <text x="400" y="220" fill="#fbbf24" font-size="10" font-weight="extrabold" text-anchor="middle">MIDDLE TIER: CHILI PEPPERS (28cm Pots)</text>
+                                </g>
+
+                                <!-- Bottom Tier: Eggplants -->
+                                <g>
+                                    <rect x="250" y="340" width="60" height="40" rx="2" fill="rgba(168, 85, 247, 0.15)" stroke="#a855f7" stroke-width="1.5" />
+                                    <rect x="490" y="340" width="60" height="40" rx="2" fill="rgba(168, 85, 247, 0.15)" stroke="#a855f7" stroke-width="1.5" />
+                                    <text x="400" y="330" fill="#c084fc" font-size="10" font-weight="extrabold" text-anchor="middle">BOTTOM TIER: EGGPLANTS (32cm Pots)</text>
+                                </g>
+
+                                <!-- Dimension Labels -->
+                                <line x1="120" y1="100" x2="120" y2="420" stroke="#10b981" stroke-width="1.5" />
+                                <text x="100" y="260" fill="#34d399" font-size="10" transform="rotate(-90 100 260)" font-weight="bold">HEIGHT: 150cm</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Layout Dimensions Grid -->
+                    <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                        <div class="flex items-center gap-2 p-2 rounded-lg bg-sky-500/5 border border-sky-500/10">
+                            <span class="w-3 h-3 rounded bg-sky-500 block"></span>
+                            <span class="font-medium">Nila Aquaponics: Zone A</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-2 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
+                            <span class="w-3 h-3 rounded bg-emerald-500 block"></span>
+                            <span class="font-medium">Crop Shelving: Zone B</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-2 rounded-lg bg-rose-500/5 border border-rose-500/10">
+                            <span class="w-3 h-3 rounded bg-rose-500 block"></span>
+                            <span class="font-medium">Drip System: Zone C</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-2 rounded-lg bg-purple-500/5 border border-purple-500/10">
+                            <span class="w-3 h-3 rounded bg-purple-500 block"></span>
+                            <span class="font-medium">Eco Recycling: Zone D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Blueprint Specifications Pane -->
+                <div class="glass-panel p-6 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="border-b border-white/10 pb-4 mb-4">
+                            <h3 class="text-sm font-semibold tracking-wider text-emerald-400 uppercase">Interactive Zone Specs</h3>
+                            <h2 id="blueprint-title" class="text-2xl font-bold text-white mt-1">Select an active zone</h2>
+                        </div>
+
+                        <!-- Dynamic Specifications Node Content -->
+                        <div id="blueprint-details-content" class="space-y-4 text-sm text-slate-300">
+                            <div class="flex items-center justify-center py-12 flex-col text-slate-500 text-center">
+                                <i class="fa-solid fa-circle-nodes text-4xl mb-3 animate-pulse"></i>
+                                <p class="text-xs">Click elements inside the blueprints on the left to reveal coordinates, technical specifications, and system targets.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Surabaya Lowland Compliance Details -->
+                    <div class="mt-6 pt-4 border-t border-white/5 bg-slate-950/40 p-4 rounded-xl space-y-2">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-400">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Lowland Surabaya Climatic Compliance</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Structured around thermal dissipation. All configurations support maximum temperatures reaching <strong class="text-white">35°C</strong> through passive ventilation under 70% shading mesh.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Break on Paper Prints -->
+            <div class="page-break"></div>
+
+            <!-- Redesigned Bill of Materials (BOM) & Budget Section -->
+            <div class="glass-panel p-6 rounded-3xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Bill of Materials & Estimated Surabaya Local Budget</h3>
+                        <p class="text-xs text-slate-400">Localized list of required items and estimated prices in Indonesian Rupiah (IDR)</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block font-medium">Estimated Total Budget</span>
+                        <strong class="text-xl font-bold text-emerald-400 font-mono">Rp 11,250,000</strong>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400">
+                                <th class="py-3 px-4 font-semibold uppercase">Category</th>
+                                <th class="py-3 px-4 font-semibold uppercase">Material Specifications</th>
+                                <th class="py-3 px-4 font-semibold uppercase text-center">Qty</th>
+                                <th class="py-3 px-4 font-semibold uppercase text-right">Est. Unit Price (IDR)</th>
+                                <th class="py-3 px-4 font-semibold uppercase text-right">Total (IDR)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-slate-300">
+                            <!-- Category: Aquaponics System -->
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-sky-400">Aquaponics</td>
+                                <td class="py-3 px-4">Custom Acrylic Fish Tank (120x60x50cm, 360L capacity, 10mm wall thickness)</td>
+                                <td class="py-3 px-4 text-center">1 Unit</td>
+                                <td class="py-3 px-4 text-right">Rp 2,500,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 2,500,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-sky-400">Aquaponics</td>
+                                <td class="py-3 px-4">Submersible Water Pump (40W, 2200 L/hr, max head 2.5m, continuous run)</td>
+                                <td class="py-3 px-4 text-center">1 Unit</td>
+                                <td class="py-3 px-4 text-right">Rp 350,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 350,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-sky-400">Aquaponics</td>
+                                <td class="py-3 px-4">Hydroton Expanded Clay Grow Media (50L bag, imported standard)</td>
+                                <td class="py-3 px-4 text-center">2 Bags</td>
+                                <td class="py-3 px-4 text-right">Rp 250,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 500,000</td>
+                            </tr>
+                            <!-- Category: Vertical Garden Infrastructure -->
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-emerald-400">Garden Core</td>
+                                <td class="py-3 px-4">Heavy-Duty 3-Tier Metal Steel Racks (180cm width x 150cm height x 45cm depth)</td>
+                                <td class="py-3 px-4 text-center">2 Racks</td>
+                                <td class="py-3 px-4 text-right">Rp 850,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 1,700,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-emerald-400">Garden Core</td>
+                                <td class="py-3 px-4">Standard Porous Terracotta Pots (32cm diameter for tomatoes & eggplants)</td>
+                                <td class="py-3 px-4 text-center">20 Pots</td>
+                                <td class="py-3 px-4 text-right">Rp 35,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 700,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-emerald-400">Garden Core</td>
+                                <td class="py-3 px-4">Porous Black Plastic Starter Pots (28cm diameter for chilis)</td>
+                                <td class="py-3 px-4 text-center">30 Pots</td>
+                                <td class="py-3 px-4 text-right">Rp 15,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 450,000</td>
+                            </tr>
+                            <!-- Category: Soil & Organic Media -->
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-purple-400">Media & Soil</td>
+                                <td class="py-3 px-4">Red Volcanic Pumice stone (Pumice rock, 120kg bulk for rapid water drainage)</td>
+                                <td class="py-3 px-4 text-center">1 Lot</td>
+                                <td class="py-3 px-4 text-right">Rp 300,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 300,000</td>
+                            </tr>
+                            <!-- Category: Hydraulics and Timers -->
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-rose-400">Hydraulics</td>
+                                <td class="py-3 px-4">25mm and 50mm PVC Pipes with elbows, tees, clean bulkheads, and ball valves</td>
+                                <td class="py-3 px-4 text-center">1 Lot</td>
+                                <td class="py-3 px-4 text-right">Rp 400,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 400,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-rose-400">Hydraulics</td>
+                                <td class="py-3 px-4">Dual-port Electronic Watering Timer with 50 Adjustable 2L/hr Drip Emitters</td>
+                                <td class="py-3 px-4 text-center">1 Set</td>
+                                <td class="py-3 px-4 text-right">Rp 550,000</td>
+                                <td class="py-3 px-4 text-right font-mono">Rp 550,000</td>
+                            </tr>
+                            <!-- Category: Sustainable Waste Recycling -->
+                            <tr>
+                                <td class="py-3 px-4 font-black text-purple-700">Sustainability</td>
+                                <td class="py-3 px-4 font-medium">Heavy-Duty Composting Dual-Tumbler Bins (Outdoor aerated system)</td>
+                                <td class="py-3 px-4 text-center font-bold">1 Unit</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 1,200,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 1,200,000</td>
+                            </tr>
+                            <!-- Category: Living Organisms -->
+                            <tr>
+                                <td class="py-3 px-4 font-black text-sky-700">Living Species</td>
+                                <td class="py-3 px-4 font-medium">High-Grade Nila (Tilapia) Fingerlings (Pack of 20 healthy swimming stock)</td>
+                                <td class="py-3 px-4 text-center font-bold">1 Pack</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 100,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 100,000</td>
+                            </tr>
+                            <!-- Category: Scientific Testing Kits & Tools -->
+                            <tr>
+                                <td class="py-3 px-4 font-black text-amber-700">Testing Kits</td>
+                                <td class="py-3 px-4 font-medium">NPK Soil Nutrient Chemistry Testing Kits (Soil Nitrogen, Phosphorus, Potassium testing)</td>
+                                <td class="py-3 px-4 text-center font-bold">2 Sets</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 450,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 900,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-black text-amber-700">Testing Kits</td>
+                                <td class="py-3 px-4 font-medium">Digital Soil pH &amp; Moisture Meters (Combines pH, moisture, and light probes)</td>
+                                <td class="py-3 px-4 text-center font-bold">5 Units</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 150,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 750,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-black text-amber-700">Scientific Tools</td>
+                                <td class="py-3 px-4 font-medium">Precision Vernier Calipers (For stem growth &amp; crop diameter measurement)</td>
+                                <td class="py-3 px-4 text-center font-bold">5 Units</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 120,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 600,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-black text-amber-700">Scientific Tools</td>
+                                <td class="py-3 px-4 font-medium">Handheld Magnifying Lenses (Dual lens glass for plant cell and insect inspection)</td>
+                                <td class="py-3 px-4 text-center font-bold">10 Units</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 25,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 250,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-black text-amber-700">Scientific Tools</td>
+                                <td class="py-3 px-4 font-medium">Digital Lux Meters (For light intensity mapping around tiers)</td>
+                                <td class="py-3 px-4 text-center font-bold">2 Units</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 250,000</td>
+                                <td class="py-3 px-4 text-right font-mono font-bold">Rp 500,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MODULE 2: AQUAPONICS SIMULATOR -->
+        <!-- ========================================== -->
+        <section id="panel-aquaponics" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Simulation Controls -->
+                <div class="glass-panel p-6 rounded-3xl space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-emerald-400"></i> Bio-Load Simulator
+                        </h2>
+                        <p class="text-xs text-slate-400">Configure fish counts and feed ratios to test nitrogen equilibrium</p>
+                    </div>
+
+                    <!-- Input 1: Fish Count -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Tilapia (Nila) Density</span>
+                            <span class="text-emerald-400" id="val-fish">15 Fish</span>
+                        </div>
+                        <input type="range" id="input-fish" min="5" max="35" value="15" oninput="runBioSimulation()" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2">
+                        <span class="text-[10px] text-slate-500 block">Recommended for 360L: 12-18 mature Nila</span>
+                    </div>
+
+                    <!-- Input 2: Feed Level -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Daily Feeding Volume</span>
+                            <span class="text-emerald-400" id="val-feed">45 grams</span>
+                        </div>
+                        <input type="range" id="input-feed" min="10" max="100" value="45" oninput="runBioSimulation()" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2">
+                        <span class="text-[10px] text-slate-500 block">Typical feeding density: 3% of total body mass</span>
+                    </div>
+
+                    <!-- Input 3: System Pump Water flow rate -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Active Pump Turnover Rate</span>
+                            <span class="text-emerald-400" id="val-pump">2200 L/hr</span>
+                        </div>
+                        <input type="range" id="input-pump" min="500" max="3000" value="2200" oninput="runBioSimulation()" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2">
+                        <span class="text-[10px] text-slate-500 block">Minimum requirement: Entire pool volume turned over hourly</span>
+                    </div>
+
+                    <!-- Quick System Calculations Summary -->
+                    <div class="pt-4 border-t border-white/10 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-400 tracking-wider">PREDICTIVE STABILITY INDICATOR</h4>
+                        <div id="stability-indicator" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
+                            <i class="fa-solid fa-circle-check text-lg"></i>
+                            <div>
+                                <strong class="block">Nitrification Balanced</strong>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">Optimal nutrient conversion occurring in media beds.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Bio-Chemical Metrics View -->
+                <div class="lg:col-span-2 glass-panel p-6 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-sm font-semibold tracking-wider text-emerald-400">REAL-TIME CONVERSION MODEL</h3>
+                                <h2 class="text-xl font-bold text-white">Water Quality & Nitrogen Metrics</h2>
+                            </div>
+                            <span class="text-xs bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 px-2 py-1 rounded font-mono">Live Loop</span>
+                        </div>
+
+                        <!-- 4 Gauges Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <!-- Gauge 1: Ammonia -->
+                            <div class="bg-slate-950/40 border border-white/5 p-4 rounded-2xl flex flex-col justify-between">
+                                <span class="text-[10px] font-bold tracking-wider text-amber-400">AMMONIA (NH₃)</span>
+                                <div class="my-3 text-2xl font-black text-white font-mono" id="gauge-ammonia">0.15 <span class="text-xs font-normal">ppm</span></div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div id="bar-ammonia" class="bg-amber-400 h-full rounded-full" style="width: 15%"></div>
+                                </div>
+                                <span class="text-[9px] text-slate-500 mt-2 block" id="status-ammonia">Optimal Level (&lt; 0.5 ppm)</span>
+                            </div>
+
+                            <!-- Gauge 2: Nitrite -->
+                            <div class="bg-slate-950/40 border border-white/5 p-4 rounded-2xl flex flex-col justify-between">
+                                <span class="text-[10px] font-bold tracking-wider text-rose-400">NITRITE (NO₂⁻)</span>
+                                <div class="my-3 text-2xl font-black text-white font-mono" id="gauge-nitrite">0.02 <span class="text-xs font-normal">ppm</span></div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div id="bar-nitrite" class="bg-emerald-400 h-full rounded-full" style="width: 5%"></div>
+                                </div>
+                                <span class="text-[9px] text-slate-500 mt-2 block" id="status-nitrite">Highly Safe (&lt; 0.25 ppm)</span>
+                            </div>
+
+                            <!-- Gauge 3: Nitrate -->
+                            <div class="bg-slate-950/40 border border-white/5 p-4 rounded-2xl flex flex-col justify-between">
+                                <span class="text-[10px] font-bold tracking-wider text-emerald-400">NITRATE (NO₃⁻)</span>
+                                <div class="my-3 text-2xl font-black text-white font-mono" id="gauge-nitrate">35.0 <span class="text-xs font-normal">ppm</span></div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div id="bar-nitrate" class="bg-emerald-400 h-full rounded-full" style="width: 45%"></div>
+                                </div>
+                                <span class="text-[9px] text-slate-500 mt-2 block" id="status-nitrate">Strong Plant Nutrition</span>
+                            </div>
+
+                            <!-- Gauge 4: pH Level -->
+                            <div class="bg-slate-950/40 border border-white/5 p-4 rounded-2xl flex flex-col justify-between">
+                                <span class="text-[10px] font-bold tracking-wider text-teal-400">ACIDITY (pH)</span>
+                                <div class="my-3 text-2xl font-black text-white font-mono" id="gauge-ph">6.8</div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div id="bar-ph" class="bg-teal-400 h-full rounded-full" style="width: 68%"></div>
+                                </div>
+                                <span class="text-[9px] text-slate-500 mt-2 block">Tilapia & Herb Target Range (6.5-7.2)</span>
+                            </div>
+                        </div>
+
+                        <!-- Educational Flowchart of System Cycles inside the UI -->
+                        <div class="mt-8 p-4 bg-white/5 border border-white/5 rounded-2xl">
+                            <h4 class="text-xs font-bold text-slate-400 tracking-wider mb-3">BIOLOGICAL MECHANISM MAPPING</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                                <div class="p-3 bg-sky-500/10 border border-sky-500/10 rounded-xl space-y-1">
+                                    <strong class="text-sky-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-fish"></i> Phase 1: Fish Release
+                                    </strong>
+                                    <p class="text-slate-400 text-[11px] leading-relaxed">
+                                        Nila release continuous solid waste containing ammonia. Highly toxic compound if allowed to pool.
+                                    </p>
+                                </div>
+                                <div class="p-3 bg-amber-500/10 border border-amber-500/10 rounded-xl space-y-1">
+                                    <strong class="text-amber-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-microchip"></i> Phase 2: Bio-Conversion
+                                    </strong>
+                                    <p class="text-slate-400 text-[11px] leading-relaxed">
+                                        Beneficial bacteria Nitrosomonas converts Ammonia into toxic Nitrite, which Nitrobacter processes into non-toxic Nitrate.
+                                    </p>
+                                </div>
+                                <div class="p-3 bg-emerald-500/10 border border-emerald-500/10 rounded-xl space-y-1">
+                                    <strong class="text-emerald-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-leaf"></i> Phase 3: Plant Feeding
+                                    </strong>
+                                    <p class="text-slate-400 text-[11px] leading-relaxed">
+                                        Hanging tomatoes & heavy chilis filter the water by absorbing Nitrate, completing the loop back to the clean fish environment.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Loop Quick Actions -->
+                    <div class="mt-6 flex flex-wrap gap-2 text-xs">
+                        <button onclick="changeMetricPreset('overfed')" class="px-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg border border-rose-500/20 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Simulate Overfeeding Event
+                        </button>
+                        <button onclick="changeMetricPreset('balanced')" class="px-3 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-lg border border-emerald-500/20 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i> Restore Equilibrium
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MODULE 3: CROP DISTRIBUTION SHELF PLANNER -->
+        <!-- ========================================== -->
+        <section id="panel-crops" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Select Crop Side Control Panel -->
+                <div class="glass-panel p-6 rounded-3xl space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-leaf text-emerald-400"></i> Surabaya Fruiting Crop Selector
+                        </h2>
+                        <p class="text-xs text-slate-400">Click a crop profile below, then select any empty container tier on the grid to position it</p>
+                    </div>
+
+                    <!-- Crops Inventory List (Expanded Research-Backed Selection) -->
+                    <div class="space-y-3">
+                        <!-- Cherry Tomatoes -->
+                        <div onclick="selectCrop('tomato')" id="crop-selector-tomato" class="crop-select-item cursor-pointer p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-between transition-all">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+                                    <i class="fa-solid fa-apple-whole text-lg"></i>
+                                </div>
+                                <div>
+                                    <strong class="block text-xs text-white">Tomato 'Tymoti F1'</strong>
+                                    <span class="text-[9px] text-slate-400 font-mono italic">Solanum lycopersicum</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] bg-red-400/20 text-red-300 font-mono px-2 py-0.5 rounded">Top Tier</span>
+                        </div>
+
+                        <!-- Okra -->
+                        <div onclick="selectCrop('okra')" id="crop-selector-okra" class="crop-select-item cursor-pointer p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between transition-all hover:bg-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                    <i class="fa-solid fa-wheat-awn text-lg"></i>
+                                </div>
+                                <div>
+                                    <strong class="block text-xs text-white">Okra 'Zahira F1'</strong>
+                                    <span class="text-[9px] text-slate-400 font-mono italic">Abelmoschus esculentus</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] bg-red-400/20 text-red-300 font-mono px-2 py-0.5 rounded">Top Tier</span>
+                        </div>
+
+                        <!-- Curly Chilis -->
+                        <div onclick="selectCrop('chili')" id="crop-selector-chili" class="crop-select-item cursor-pointer p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between transition-all hover:bg-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                                    <i class="fa-solid fa-pepper-hot text-lg"></i>
+                                </div>
+                                <div>
+                                    <strong class="block text-xs text-white">Chili 'Lado F1'</strong>
+                                    <span class="text-[9px] text-slate-400 font-mono italic">Capsicum annuum</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] bg-amber-400/20 text-amber-300 font-mono px-2 py-0.5 rounded">Mid Tier</span>
+                        </div>
+
+                        <!-- Paprika -->
+                        <div onclick="selectCrop('paprika')" id="crop-selector-paprika" class="crop-select-item cursor-pointer p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between transition-all hover:bg-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                                    <i class="fa-solid fa-square-envelope text-lg"></i>
+                                </div>
+                                <div>
+                                    <strong class="block text-xs text-white">Paprika 'Polaris F1'</strong>
+                                    <span class="text-[9px] text-slate-400 font-mono italic">Capsicum annuum var. grossum</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] bg-amber-400/20 text-amber-300 font-mono px-2 py-0.5 rounded">Mid Tier</span>
+                        </div>
+
+                        <!-- Purple Eggplant -->
+                        <div onclick="selectCrop('eggplant')" id="crop-selector-eggplant" class="crop-select-item cursor-pointer p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between transition-all hover:bg-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                                    <i class="fa-solid fa-seedling text-lg"></i>
+                                </div>
+                                <div>
+                                    <strong class="block text-xs text-white">Eggplant 'Mustang F1'</strong>
+                                    <span class="text-[9px] text-slate-400 font-mono italic">Solanum melongena</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] bg-purple-400/20 text-purple-300 font-mono px-2 py-0.5 rounded">Base Tier</span>
+                        </div>
+
+                        <!-- Thai Round Eggplant -->
+                        <div onclick="selectCrop('thaieggplant')" id="crop-selector-thaieggplant" class="crop-select-item cursor-pointer p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between transition-all hover:bg-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                                    <i class="fa-solid fa-circle text-lg"></i>
+                                </div>
+                                <div>
+                                    <strong class="block text-xs text-white">Thai Eggplant 'Gelatik'</strong>
+                                    <span class="text-[9px] text-slate-400 font-mono italic">Solanum melongena</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] bg-purple-400/20 text-purple-300 font-mono px-2 py-0.5 rounded">Base Tier</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Validation Message Feed -->
+                    <div id="crop-alert-box" class="p-4 bg-white/5 rounded-2xl border border-white/5 text-xs text-slate-400 flex items-start gap-3">
+                        <i class="fa-solid fa-info-circle text-emerald-400 mt-0.5"></i>
+                        <p id="crop-alert-text">Select a plant above and place it in the shelf container positions to match optimal solar paths in Surabaya.</p>
+                    </div>
+                </div>
+
+                <!-- Shelf Grid View Container -->
+                <div class="lg:col-span-2 glass-panel p-6 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-sm font-semibold tracking-wider text-emerald-400">SHELF INTERACTION</h3>
+                                <h2 class="text-xl font-bold text-white">Multi-Tier Microclimatic Zoning</h2>
+                            </div>
+                            <button onclick="resetShelves()" class="text-xs bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right"></i> Reset Shelves
+                            </button>
+                        </div>
+
+                        <!-- 3 Tier Shelf Visualizer -->
+                        <div class="space-y-8">
+                            <!-- Tier 1: Top (Tomato/Okra target) -->
+                            <div class="p-4 bg-gradient-to-r from-red-500/5 to-transparent border-l-4 border-red-500 rounded-r-xl">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-extrabold text-red-400 tracking-wider">TOP TIER (MAX SUNLIGHT • TOMATO/OKRA PREFERRED)</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">100% Direct Light</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-3">
+                                    <div onclick="placeCropOnShelf(1, 1)" id="shelf-1-1" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 1</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(1, 2)" id="shelf-1-2" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 2</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(1, 3)" id="shelf-1-3" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 3</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(1, 4)" id="shelf-1-4" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 4</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(1, 5)" id="shelf-1-5" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 5</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tier 2: Middle (Chili/Paprika target) -->
+                            <div class="p-4 bg-gradient-to-r from-amber-500/5 to-transparent border-l-4 border-amber-500 rounded-r-xl">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-extrabold text-amber-400 tracking-wider">MIDDLE TIER (DAPPLED SUNLIGHT • CHILI/PAPRIKA PREFERRED)</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">70% Shaded Light</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-3">
+                                    <div onclick="placeCropOnShelf(2, 1)" id="shelf-2-1" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 1</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(2, 2)" id="shelf-2-2" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 2</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(2, 3)" id="shelf-2-3" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 3</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(2, 4)" id="shelf-2-4" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 4</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(2, 5)" id="shelf-2-5" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 5</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tier 3: Bottom (Purple/Thai Eggplant target) -->
+                            <div class="p-4 bg-gradient-to-r from-purple-500/5 to-transparent border-l-4 border-purple-500 rounded-r-xl">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-extrabold text-purple-400 tracking-wider">BASE TIER (DAMP, COOLER PREFERENCE • EGGPLANT PREFERRED)</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">40% Indirect Light</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-3">
+                                    <div onclick="placeCropOnShelf(3, 1)" id="shelf-3-1" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 1</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(3, 2)" id="shelf-3-2" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 2</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(3, 3)" id="shelf-3-3" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 3</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(3, 4)" id="shelf-3-4" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 4</span>
+                                    </div>
+                                    <div onclick="placeCropOnShelf(3, 5)" id="shelf-3-5" class="shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20">
+                                        <span class="text-[10px] text-slate-500">Slot 5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shelf Scoring Metric -->
+                    <div class="mt-6 p-4 bg-slate-950/60 rounded-2xl border border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div>
+                            <strong class="text-sm block text-white">Interactive Botanical Shelf Score</strong>
+                            <p class="text-xs text-slate-400">Percentage of correctly placed pots matching regional sunlight constraints.</p>
+                        </div>
+                        <div class="text-3xl font-black text-emerald-400 font-mono" id="shelf-score">0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MODULE 4: DRIP IRRIGATION HYDRAULICS -->
+        <!-- ========================================== -->
+        <section id="panel-irrigation" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Irrigation Input Form panel -->
+                <div class="glass-panel p-6 rounded-3xl space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-water text-emerald-400"></i> Surabaya Water Flow Configurator
+                        </h2>
+                        <p class="text-xs text-slate-400">Configure pump timelines and emitter rates to calculate daily water demand</p>
+                    </div>
+
+                    <!-- Input 1: Drip Emitter Rate -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold block text-slate-300">Individual Emitter Flow Rate</label>
+                        <select id="emitter-rate-select" onchange="runIrrigationCalcs()" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            <option value="2">2 Liters / hour (Recommended for Surabaya lowlands)</option>
+                            <option value="4">4 Liters / hour (Heavy water requirement)</option>
+                            <option value="8">8 Liters / hour (Irrigation flood run)</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 2: Watering Cycles (frequency per day) -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold block text-slate-300">Watering Cycles Daily</label>
+                        <select id="cycle-select" onchange="runIrrigationCalcs()" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            <option value="2">2 times / day (Early Morning & Late Sunset)</option>
+                            <option value="1">1 time / day (Sunset only)</option>
+                            <option value="3">3 times / day (Extreme weather heat support)</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 3: Duration per cycle -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Cycle Running Duration</span>
+                            <span class="text-emerald-400" id="val-duration">15 mins</span>
+                        </div>
+                        <input type="range" id="input-duration" min="5" id="cycle-duration" max="60" value="15" step="5" oninput="runIrrigationCalcs()" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2">
+                    </div>
+
+                    <!-- Calculation Outputs (Sidebar) -->
+                    <div class="pt-6 border-t border-white/10 space-y-4">
+                        <div class="p-4 bg-slate-950/60 border border-white/5 rounded-2xl flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] font-bold text-slate-400 block tracking-wider">TOTAL DAILY FLOW</span>
+                                <strong class="text-xl font-bold text-emerald-400 font-mono" id="calc-daily-flow">125 Liters</strong>
+                            </div>
+                            <i class="fa-solid fa-droplet text-emerald-400 text-lg"></i>
+                        </div>
+                        
+                        <div class="p-4 bg-slate-950/60 border border-white/5 rounded-2xl flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] font-bold text-slate-400 block tracking-wider">WATER RECYCLING SAVINGS</span>
+                                <strong class="text-xl font-bold text-emerald-400 font-mono">92.4 %</strong>
+                            </div>
+                            <i class="fa-solid fa-recycle text-emerald-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hydraulic Architecture Visual Layout -->
+                <div class="lg:col-span-2 glass-panel p-6 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-sm font-semibold tracking-wider text-emerald-400">HYDRAULIC MANIFOLD LAYOUT</h3>
+                                <h2 class="text-xl font-bold text-white">Pressure and Piping Architecture</h2>
+                            </div>
+                            <span class="text-xs bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 px-2 py-1 rounded font-mono">Dynamic Schematics</span>
+                        </div>
+
+                        <!-- Piping layout graphic -->
+                        <div class="bg-slate-950/60 border border-white/5 rounded-2xl p-6 relative overflow-hidden flex justify-center">
+                            <svg viewBox="0 0 600 300" class="w-full h-auto max-h-[300px]">
+                                <!-- Main pipe pipeline -->
+                                <line x1="50" y1="150" x2="550" y2="150" stroke="#0ea5e9" stroke-width="8" stroke-linecap="round" />
+                                <text x="50" y="130" fill="#38bdf8" font-size="10" font-weight="bold">MAIN MANIFOLD (25mm PVC)</text>
+
+                                <!-- Branch lines running up (Tiers) -->
+                                <line x1="200" y1="150" x2="200" y2="50" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+                                <text x="210" y="60" fill="#34d399" font-size="9" font-weight="semibold">Top Branch (Tomatoes)</text>
+
+                                <line x1="350" y1="150" x2="350" y2="50" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+                                <text x="360" y="60" fill="#34d399" font-size="9" font-weight="semibold">Mid Branch (Chilis)</text>
+
+                                <line x1="500" y1="150" x2="500" y2="50" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+                                <text x="510" y="60" fill="#34d399" font-size="9" font-weight="semibold">Base Branch (Eggplants)</text>
+
+                                <!-- Emitter Indicators -->
+                                <circle cx="200" cy="80" r="4" fill="#ef4444" />
+                                <circle cx="200" cy="110" r="4" fill="#ef4444" />
+                                <circle cx="350" cy="80" r="4" fill="#ef4444" />
+                                <circle cx="350" cy="110" r="4" fill="#ef4444" />
+                                <circle cx="500" cy="80" r="4" fill="#ef4444" />
+                                <circle cx="500" cy="110" r="4" fill="#ef4444" />
+
+                                <!-- Pump Source graphic block -->
+                                <rect x="30" y="125" width="50" height="50" rx="4" fill="#0284c7" />
+                                <text x="55" y="154" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">PUMP</text>
+
+                                <text x="20" y="220" fill="#64748b" font-size="10" class="code-font">Calculated Head Pressure: 1.4 Bar</text>
+                                <text x="20" y="240" fill="#64748b" font-size="10" class="code-font">Evaporative Coefficient: Lowland Surabaya Hot Constant (1.18)</text>
+                                <text x="20" y="260" fill="#64748b" font-size="10" class="code-font">Pressure Loss over distance: 0.12 Bar</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Climate Protection Strategy Note -->
+                    <div class="mt-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex gap-3 text-xs text-emerald-300">
+                        <i class="fa-solid fa-umbrella-beach text-lg mt-0.5"></i>
+                        <div>
+                            <strong class="block mb-0.5">Surabaya Drip Efficiency Optimization</strong>
+                            <p class="text-slate-400 text-[11px] leading-relaxed">
+                                Avoid afternoon cycle intervals! Peak ambient temperatures in Surabaya cause elevated evaporative loss. Standardizing schedules to strictly 06:00 AM and 05:30 PM maximizes hydration directly into root zones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MODULE 5: EMBEDDED CURRICULUM INTEGRATION -->
+        <!-- ========================================== -->
+        <section id="panel-pedagogy" class="tab-panel hidden space-y-6">
+            <div class="glass-panel p-6 rounded-3xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-white flex items-center gap-3">
+                            <i class="fa-solid fa-graduation-cap text-emerald-400"></i> Cambridge Curricular Map & Scheme of Work
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">Select a Stage below to render our embedded Year-at-a-Glance science and language mapping</p>
+                    </div>
+
+                    <!-- Floating Companion Timer Widget -->
+                    <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-4 flex items-center gap-4 shadow-lg no-print">
+                        <div class="text-center">
+                            <span class="text-[9px] font-bold text-slate-500 block uppercase tracking-wider">Garden Lab Companion Timer</span>
+                            <div class="text-xl font-mono font-bold text-emerald-400" id="companion-timer-display">10:00</div>
+                        </div>
+                        <div class="flex gap-1">
+                            <button onclick="toggleCompanionTimer()" id="comp-timer-btn" class="w-7 h-7 rounded bg-emerald-500 text-slate-950 flex items-center justify-center hover:bg-emerald-600 transition-all">
+                                <i class="fa-solid fa-play text-[10px]"></i>
+                            </button>
+                            <button onclick="resetCompanionTimer()" class="w-7 h-7 rounded bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center hover:bg-white/10 transition-all">
+                                <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Large Horizontal Stage Selectors (Grades 1 to 6) -->
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-8 no-print">
+                    <button onclick="selectStageCurriculum('g1')" id="stage-tab-g1" class="stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-emerald-500/10 border-emerald-500 text-white">
+                        <span class="text-[10px] font-extrabold tracking-wider block text-emerald-400">STAGE 1</span>
+                        <strong class="text-sm block">Grade 1</strong>
+                        <span class="text-[9px] text-slate-400 block mt-1">Senses & Seeds</span>
+                    </button>
+                    <button onclick="selectStageCurriculum('g2')" id="stage-tab-g2" class="stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-white/5 border-white/5 text-slate-400 hover:text-white hover:bg-white/10">
+                        <span class="text-[10px] font-extrabold tracking-wider block text-slate-500">STAGE 2</span>
+                        <strong class="text-sm block">Grade 2</strong>
+                        <span class="text-[9px] text-slate-400 block mt-1">Lifecycles</span>
+                    </button>
+                    <button onclick="selectStageCurriculum('g3')" id="stage-tab-g3" class="stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-white/5 border-white/5 text-slate-400 hover:text-white hover:bg-white/10">
+                        <span class="text-[10px] font-extrabold tracking-wider block text-slate-500">STAGE 3</span>
+                        <strong class="text-sm block">Grade 3</strong>
+                        <span class="text-[9px] text-slate-400 block mt-1">Habitats & Flow</span>
+                    </button>
+                    <button onclick="selectStageCurriculum('g4')" id="stage-tab-g4" class="stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-white/5 border-white/5 text-slate-400 hover:text-white hover:bg-white/10">
+                        <span class="text-[10px] font-extrabold tracking-wider block text-slate-500">STAGE 4</span>
+                        <strong class="text-sm block">Grade 4</strong>
+                        <span class="text-[9px] text-slate-400 block mt-1">Energy & Pollen</span>
+                    </button>
+                    <button onclick="selectStageCurriculum('g5')" id="stage-tab-g5" class="stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-white/5 border-white/5 text-slate-400 hover:text-white hover:bg-white/10">
+                        <span class="text-[10px] font-extrabold tracking-wider block text-slate-500">STAGE 5</span>
+                        <strong class="text-sm block">Grade 5</strong>
+                        <span class="text-[9px] text-slate-400 block mt-1">Evaporation & cycles</span>
+                    </button>
+                    <button onclick="selectStageCurriculum('g6')" id="stage-tab-g6" class="stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-white/5 border-white/5 text-slate-400 hover:text-white hover:bg-white/10">
+                        <span class="text-[10px] font-extrabold tracking-wider block text-slate-500">STAGE 6</span>
+                        <strong class="text-sm block">Grade 6</strong>
+                        <span class="text-[9px] text-slate-400 block mt-1">Fair Tests & Audits</span>
+                    </button>
+                </div>
+
+                <!-- Curricular Term Overview Matrix (2x2 Grid) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="term-matrix-container">
+                    <!-- Cards are populated dynamically based on selected stage -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Teacher Field Guide Overlay Modal -->
+    <div id="field-guide-modal" class="fixed inset-0 bg-slate-950/85 z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-4xl w-full rounded-3xl border border-white/15 max-h-[90vh] overflow-y-auto p-6 relative">
+            <button onclick="closeFieldGuide()" class="absolute top-4 right-4 text-slate-400 hover:text-white bg-white/5 w-8 h-8 rounded-full flex items-center justify-center border border-white/5 transition-all no-print">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Content Header -->
+            <div class="border-b border-white/10 pb-4 mb-6">
+                <span id="guide-term-tag" class="text-[10px] font-bold text-emerald-400 tracking-wider block uppercase">Term Guide</span>
+                <h3 id="guide-lesson-title" class="text-2xl font-extrabold text-white mt-1 font-sans">Teacher Lesson Guide Title</h3>
+                <p id="guide-curriculum-codes" class="text-xs text-slate-400 mt-2 font-mono">Codes</p>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-300">
+                <!-- Classroom Control Sidebar -->
+                <div class="space-y-6 md:col-span-1 border-r border-white/10 pr-0 md:pr-6">
+                    <div>
+                        <strong class="text-xs text-white uppercase tracking-wider block mb-2 font-bold flex items-center gap-1.5 text-emerald-400">
+                            <i class="fa-solid fa-shield-halved"></i> Safety & Management
+                        </strong>
+                        <p id="guide-safety" class="text-xs text-slate-400 leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <strong class="text-xs text-white uppercase tracking-wider block mb-2 font-bold flex items-center gap-1.5 text-teal-400">
+                            <i class="fa-solid fa-language"></i> Bilingual Vocabulary
+                        </strong>
+                        <div id="guide-vocab" class="space-y-1.5 text-xs">
+                            <!-- Terms list -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <strong class="text-xs text-white uppercase tracking-wider block mb-2 font-bold flex items-center gap-1.5 text-sky-400">
+                            <i class="fa-solid fa-suitcase"></i> Lab Equipment
+                        </strong>
+                        <ul id="guide-eq" class="space-y-1 text-xs text-slate-400">
+                            <!-- Eq list -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5E Inquiry Progression -->
+                <div class="md:col-span-2 space-y-6">
+                    <!-- Interactive 5E steps -->
+                    <div class="space-y-4">
+                        <strong class="text-xs text-white uppercase tracking-wider block font-bold text-amber-400">5E Inquiry Steps</strong>
+                        
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[9px] font-black text-sky-400 block mb-0.5">1. ENGAGE</span>
+                            <p id="guide-engage" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[9px] font-black text-amber-400 block mb-0.5">2. EXPLORE</span>
+                            <p id="guide-explore" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[9px] font-black text-emerald-400 block mb-0.5">3. EXPLAIN</span>
+                            <p id="guide-explain" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[9px] font-black text-purple-400 block mb-0.5">4. ELABORATE</span>
+                            <p id="guide-elaborate" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[9px] font-black text-rose-400 block mb-0.5">5. EVALUATE</span>
+                            <p id="guide-evaluate" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Clear Practical Rubric -->
+                    <div class="bg-emerald-950/40 p-4 rounded-2xl border border-emerald-800/20">
+                        <strong class="text-xs text-emerald-300 uppercase tracking-wider block font-bold mb-3">Factual Assessment Checkpoint Rubric</strong>
+                        <div id="guide-rubric" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+                            <!-- Checkpoints -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master Blueprint Interactive Controller Logic -->
+    <script>
+        // Tab system navigation switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5";
+            });
+
+            document.getElementById('panel-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.className = "tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md";
+        }
+
+        // Active Blueprint Views Switcher
+        function setBlueprintView(viewId) {
+            document.getElementById('svg-view-overview').classList.add('hidden');
+            document.getElementById('svg-view-elevation').classList.add('hidden');
+            document.getElementById('svg-view-aqualoop').classList.add('hidden');
+            document.getElementById('svg-view-shelfdetail').classList.add('hidden');
+
+            document.getElementById('svg-view-' + viewId).classList.remove('hidden');
+
+            document.querySelectorAll('.view-tab-btn').forEach(btn => {
+                btn.className = "view-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all";
+            });
+
+            const activeBtn = document.getElementById('btn-view-' + viewId);
+            activeBtn.className = "view-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition-all";
+
+            if (viewId === 'overview') {
+                highlightZone('aquaponics');
+            } else if (viewId === 'elevation') {
+                highlightElevationZone();
+            } else if (viewId === 'aqualoop') {
+                highlightAqualoopZone();
+            } else if (viewId === 'shelfdetail') {
+                highlightShelfDetailZone();
+            }
+        }
+
+        function highlightElevationZone() {
+            document.getElementById('blueprint-title').innerText = "Elevation Section View";
+            document.getElementById('blueprint-details-content').innerHTML = `
+                <div class="space-y-4">
+                    <p class="leading-relaxed">A side elevation cross-section showing vertical relationships between the structural steel, overhead arches, and brick floor paving.</p>
+                    <div class="space-y-2 text-xs">
+                        <strong class="text-white block font-semibold">Structural Measurements:</strong>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="bg-white/5 p-2 rounded">Total Height: <strong>240 cm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Base Width: <strong>300 cm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Arch Arc Radius: <strong>120 cm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Canopy Drop: <strong>195 cm</strong></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function highlightAqualoopZone() {
+            document.getElementById('blueprint-title').innerText = "Detailed Hydraulic Plumbing";
+            document.getElementById('blueprint-details-content').innerHTML = `
+                <div class="space-y-4">
+                    <p class="leading-relaxed">This diagram details the water loop connections, showcasing the 25mm PVC feed line and the 50mm return line.</p>
+                    <div class="space-y-2 text-xs">
+                        <strong class="text-white block font-semibold">Mechanical Components:</strong>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="bg-white/5 p-2 rounded">Piping PVC Class: <strong>Class S</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Feed Diameter: <strong>25 mm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Drain Diameter: <strong>50 mm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Water Circulation: <strong>Closed Loop</strong></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function highlightShelfDetailZone() {
+            document.getElementById('blueprint-title').innerText = "3-Tier Shelf Plan";
+            document.getElementById('blueprint-details-content').innerHTML = `
+                <div class="space-y-4">
+                    <p class="leading-relaxed">A detailed blueprint of the main multi-tier steel rack showing pot diameters and vertical heights.</p>
+                    <div class="space-y-2 text-xs">
+                        <strong class="text-white block font-semibold">Dimensions and Clearance:</strong>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="bg-white/5 p-2 rounded">Shelf Width: <strong>180 cm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Total Height: <strong>150 cm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Spacing per pot: <strong>36 cm</strong></div>
+                            <div class="bg-white/5 p-2 rounded">Max Pot Size: <strong>32 cm</strong></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Static Zone Information database
+        const zoneData = {
+            'aquaponics': {
+                title: 'Aquaponics Nila Loop',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-3 bg-sky-500/10 border border-sky-500/20 rounded-xl text-sky-400 text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>System Code: <strong>AQ-NILA-360</strong></span>
+                        </div>
+                        <p class="leading-relaxed text-xs">A central closed-loop bio-filtration system integrating 15 Tilapia (Nila) fish with physical multi-tiered hydroponic grow beds.</p>
+                        <div class="space-y-2 text-xs">
+                            <strong class="text-white block font-semibold">Key Technical Specifications:</strong>
+                            <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                <div class="bg-white/5 p-2 rounded">Water Capacity: <strong>360 L</strong></div>
+                                <div class="bg-white/5 p-2 rounded">Optimal pH: <strong>6.8 - 7.2</strong></div>
+                                <div class="bg-white/5 p-2 rounded">Target Temp: <strong>28-31°C</strong></div>
+                                <div class="bg-white/5 p-2 rounded">Media: <strong>Hydroton</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'rack-a': {
+                title: 'Main Multi-Tier Shelf',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>System Code: <strong>RACK-Z-50</strong></span>
+                        </div>
+                        <p class="leading-relaxed text-xs">A rigid heavy-duty steel structure hosting 50 growing spaces, strategically tiered to maximize sunlight capture across Surabaya seasons.</p>
+                        <div class="space-y-2 text-xs">
+                            <strong class="text-white block font-semibold">Zonal Allocations:</strong>
+                            <div class="space-y-1.5 text-[11px]">
+                                <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                                    <span class="text-red-400 font-semibold">Top Shelf</span>
+                                    <span>Cherry Tomatoes / Okra</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                                    <span class="text-amber-400 font-semibold">Middle Shelf</span>
+                                    <span>Curly Chilis / Paprika</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                                    <span class="text-purple-400 font-semibold">Bottom Shelf</span>
+                                    <span>Purple / Thai Eggplants</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'irrigation': {
+                title: 'Drip Manifold & Piping',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>System Code: <strong>DRIP-SYS-10</strong></span>
+                        </div>
+                        <p class="leading-relaxed text-xs">Water delivery pipeline mapped along the blue arch framework to transport filtered nitrates straight into pot zones.</p>
+                    </div>
+                `
+            },
+            'sustainability': {
+                title: 'Eco Composting Station',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-3 bg-purple-500/10 border border-purple-500/20 rounded-xl text-purple-400 text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>System Code: <strong>ECO-RECYCLE-05</strong></span>
+                        </div>
+                        <p class="leading-relaxed text-xs">Circular waste processing center containing dual compost tumblers to convert leaf trimmings back into high-grade organic fertilizer.</p>
+                    </div>
+                `
+            }
+        };
+
+        function highlightZone(zoneId) {
+            const entry = zoneData[zoneId];
+            if (entry) {
+                document.getElementById('blueprint-title').innerText = entry.title;
+                document.getElementById('blueprint-details-content').innerHTML = entry.content;
+            }
+        }
+
+        // Module 2: Interactive Aquaponics Chemistry Logic
+        function runBioSimulation() {
+            const fishCount = parseInt(document.getElementById('input-fish').value);
+            const feedRate = parseInt(document.getElementById('input-feed').value);
+            const pumpRate = parseInt(document.getElementById('input-pump').value);
+
+            document.getElementById('val-fish').innerText = `${fishCount} Fish`;
+            document.getElementById('val-feed').innerText = `${feedRate} grams`;
+            document.getElementById('val-pump').innerText = `${pumpRate} L/hr`;
+
+            const baseAmmonia = (fishCount * 0.01) + (feedRate * 0.002);
+            const waterFlowRatio = pumpRate / 360; 
+
+            const ammonia = Math.max(0.05, (baseAmmonia / waterFlowRatio)).toFixed(2);
+            const nitrite = Math.max(0.01, (ammonia * 0.15)).toFixed(2);
+            const nitrate = Math.min(100, (fishCount * 1.8) + (feedRate * 0.4)).toFixed(1);
+
+            document.getElementById('gauge-ammonia').innerHTML = `${ammonia} <span class="text-xs font-normal">ppm</span>`;
+            document.getElementById('bar-ammonia').style.width = `${Math.min(100, ammonia * 100)}%`;
+
+            document.getElementById('gauge-nitrite').innerHTML = `${nitrite} <span class="text-xs font-normal">ppm</span>`;
+            document.getElementById('bar-nitrite').style.width = `${Math.min(100, nitrite * 200)}%`;
+
+            document.getElementById('gauge-nitrate').innerHTML = `${nitrate} <span class="text-xs font-normal">ppm</span>`;
+            document.getElementById('bar-nitrate').style.width = `${Math.min(100, nitrate)}%`;
+
+            const barAmmonia = document.getElementById('bar-ammonia');
+            const statusAmmonia = document.getElementById('status-ammonia');
+            if (ammonia > 0.5) {
+                barAmmonia.className = "bg-rose-500 h-full rounded-full";
+                statusAmmonia.innerText = "Toxic Warning! Increase filtration";
+                statusAmmonia.className = "text-[9px] text-rose-400 mt-2 block font-semibold animate-pulse";
+            } else {
+                barAmmonia.className = "bg-amber-400 h-full rounded-full";
+                statusAmmonia.innerText = "Optimal Level (< 0.5 ppm)";
+                statusAmmonia.className = "text-[9px] text-slate-500 mt-2 block";
+            }
+
+            const barNitrite = document.getElementById('bar-nitrite');
+            const statusNitrite = document.getElementById('status-nitrite');
+            if (nitrite > 0.25) {
+                barNitrite.className = "bg-rose-500 h-full rounded-full";
+                statusNitrite.innerText = "Highly Toxic Nitrite Levels!";
+                statusNitrite.className = "text-[9px] text-rose-400 mt-2 block font-semibold animate-pulse";
+            } else {
+                barNitrite.className = "bg-emerald-400 h-full rounded-full";
+                statusNitrite.innerText = "Highly Safe (< 0.25 ppm)";
+                statusNitrite.className = "text-[9px] text-slate-500 mt-2 block";
+            }
+
+            const indicator = document.getElementById('stability-indicator');
+            if (ammonia > 0.5 || nitrite > 0.25) {
+                indicator.className = "flex items-center gap-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs";
+                indicator.innerHTML = `
+                    <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                    <div>
+                        <strong class="block font-semibold">Chemical Imbalance</strong>
+                        <span class="text-[10px] text-slate-400 block mt-0.5">High waste loading! Slow down feeding or optimize pump flow.</span>
+                    </div>
+                `;
+            } else {
+                indicator.className = "flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs";
+                indicator.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                    <div>
+                        <strong class="block font-semibold">Nitrification Balanced</strong>
+                        <span class="text-[10px] text-slate-400 block mt-0.5">Optimal nutrient conversion occurring in media beds.</span>
+                    </div>
+                `;
+            }
+        }
+
+        function changeMetricPreset(preset) {
+            if (preset === 'overfed') {
+                document.getElementById('input-fish').value = 32;
+                document.getElementById('input-feed').value = 95;
+                document.getElementById('input-pump').value = 800;
+            } else {
+                document.getElementById('input-fish').value = 15;
+                document.getElementById('input-feed').value = 45;
+                document.getElementById('input-pump').value = 2200;
+            }
+            runBioSimulation();
+        }
+
+        // Module 3: Interactive Shelf Crop Placement Planner Logic
+        let selectedCropType = null;
+        let shelfMatrix = {
+            1: [null, null, null, null, null],
+            2: [null, null, null, null, null],
+            3: [null, null, null, null, null]
+        };
+
+        const cropVisualData = {
+            'tomato': { name: 'Tomato Tymoti', color: 'bg-red-500/20 text-red-400 border-red-500/40', icon: 'fa-apple-whole' },
+            'okra': { name: 'Okra Zahira', color: 'bg-red-500/20 text-red-400 border-red-500/40', icon: 'fa-wheat-awn' },
+            'chili': { name: 'Chili Lado', color: 'bg-amber-500/20 text-amber-400 border-amber-500/40', icon: 'fa-pepper-hot' },
+            'paprika': { name: 'Paprika Polaris', color: 'bg-amber-500/20 text-amber-400 border-amber-500/40', icon: 'fa-square-envelope' },
+            'eggplant': { name: 'Eggplant Mustang', color: 'bg-purple-500/20 text-purple-400 border-purple-500/40', icon: 'fa-seedling' },
+            'thaieggplant': { name: 'Thai Gelatik', color: 'bg-purple-500/20 text-purple-400 border-purple-500/40', icon: 'fa-circle' }
+        };
+
+        function selectCrop(crop) {
+            selectedCropType = crop;
+            document.querySelectorAll('.crop-select-item').forEach(item => {
+                item.className = "crop-select-item cursor-pointer p-3 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-between transition-all hover:bg-white/10";
+            });
+            const activeSel = document.getElementById(`crop-selector-${crop}`);
+            activeSel.className = "crop-select-item cursor-pointer p-3 bg-emerald-500/10 border border-emerald-500/40 rounded-2xl flex items-center justify-between transition-all";
+        }
+
+        function placeCropOnShelf(tier, slot) {
+            if (!selectedCropType) {
+                document.getElementById('crop-alert-box').className = "p-4 bg-amber-500/10 rounded-2xl border border-amber-500/20 text-xs text-amber-300 flex items-start gap-3";
+                document.getElementById('crop-alert-text').innerText = "Click to select a crop profile on the left column first before targeting shelf slots!";
+                return;
+            }
+
+            shelfMatrix[tier][slot - 1] = selectedCropType;
+
+            const targetDiv = document.getElementById(`shelf-${tier}-${slot}`);
+            const design = cropVisualData[selectedCropType];
+            targetDiv.className = `shelf-slot h-16 rounded-xl border ${design.color} flex flex-col items-center justify-center cursor-pointer transition-all`;
+            targetDiv.innerHTML = `
+                <i class="fa-solid ${design.icon} text-lg mb-0.5"></i>
+                <span class="text-[9px] font-bold">${design.name}</span>
+            `;
+
+            evaluatePlacements();
+        }
+
+        function evaluatePlacements() {
+            let correctCount = 0;
+            let totalPlaced = 0;
+
+            for (let tier = 1; tier <= 3; tier++) {
+                for (let slot = 0; slot < 5; slot++) {
+                    const plant = shelfMatrix[tier][slot];
+                    if (plant) {
+                        totalPlaced++;
+                        if (tier === 1 && (plant === 'tomato' || plant === 'okra')) correctCount++;
+                        if (tier === 2 && (plant === 'chili' || plant === 'paprika')) correctCount++;
+                        if (tier === 3 && (plant === 'eggplant' || plant === 'thaieggplant')) correctCount++;
+                    }
+                }
+            }
+
+            const scorePercent = totalPlaced > 0 ? Math.round((correctCount / totalPlaced) * 100) : 0;
+            document.getElementById('shelf-score').innerText = `${scorePercent}%`;
+
+            const alertBox = document.getElementById('crop-alert-box');
+            const alertText = document.getElementById('crop-alert-text');
+            if (scorePercent === 100 && totalPlaced > 0) {
+                alertBox.className = "p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-xs text-emerald-300 flex items-start gap-3";
+                alertText.innerText = "Excellent microclimate layout choice! Tomato and Okra canopies receive peak sunlight, chilis and paprika stay aerated at the center, and base eggplants remain damp.";
+            } else if (scorePercent < 100 && totalPlaced > 0) {
+                alertBox.className = "p-4 bg-rose-500/10 rounded-2xl border border-rose-500/20 text-xs text-rose-300 flex items-start gap-3";
+                alertText.innerText = "Horticultural Alert! Some crops placed in sub-optimal solar tiers. Standardize Tomatoes/Okra to the Top Tier and Eggplants to the Base Shelf.";
+            }
+        }
+
+        function resetShelves() {
+            shelfMatrix = {
+                1: [null, null, null, null, null],
+                2: [null, null, null, null, null],
+                3: [null, null, null, null, null]
+            };
+            document.querySelectorAll('.shelf-slot').forEach((slot, index) => {
+                slot.className = "shelf-slot h-16 rounded-xl border border-dashed border-white/20 hover:border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-950/20";
+                const slotIndex = (index % 5) + 1;
+                slot.innerHTML = `<span class="text-[10px] text-slate-500">Slot ${slotIndex}</span>`;
+            });
+            document.getElementById('shelf-score').innerText = '0%';
+            document.getElementById('crop-alert-box').className = "p-4 bg-white/5 rounded-2xl border border-white/5 text-xs text-slate-400 flex items-start gap-3";
+            document.getElementById('crop-alert-text').innerText = "Select a plant above and place it in the shelf container positions to match optimal solar paths in Surabaya.";
+        }
+
+        // Module 4: Hydraulic Calculations
+        function runIrrigationCalcs() {
+            const flowRate = parseFloat(document.getElementById('emitter-rate-select').value);
+            const cycles = parseInt(document.getElementById('cycle-select').value);
+            const duration = parseInt(document.getElementById('input-duration').value);
+
+            document.getElementById('val-duration').innerText = `${duration} mins`;
+
+            const totalEmitters = 50;
+            const hourDuration = duration / 60;
+            const flowPerEmitterDaily = flowRate * hourDuration * cycles;
+            const totalDailyWater = Math.round(flowPerEmitterDaily * totalEmitters);
+
+            document.getElementById('calc-daily-flow').innerText = `${totalDailyWater} Liters`;
+        }
+
+        // Module 5: Dynamic Embedded Curriculum Database Map
+        const fullCurriculumSOE = {
+            'g1': {
+                gradeTitle: 'Grade 1 (Stage 1) - Sensory Exploration & Plant Parts',
+                terms: [
+                    {
+                        title: 'Term 1: Identifying Plant Anatomy',
+                        scienceTarget: 'Cambridge Sci 1.1: Parts of a Plant',
+                        eslTarget: 'Cambridge ESL Stage 1: Adjectives of Touch & Sight',
+                        station: 'Main Shelf Tier 1 (Tomatoes)',
+                        safety: 'Assemble groups of four on the brick pavers. Ensure students do not lean over the metal rails. Keep tomato pots on lower ground shelves for G1 tactile accessibility.',
+                        vocab: [
+                            { eng: 'Leaf', ind: 'Daun' },
+                            { eng: 'Stem', ind: 'Batang' },
+                            { eng: 'Root', ind: 'Akar' },
+                            { eng: 'Flower', ind: 'Bunga' }
+                        ],
+                        eq: ['Potted tomato starter cups', 'Handheld magnifying glasses', 'Color markers'],
+                        engage: 'Teacher passes a soft, slightly fuzzy tomato leaf to each student. Ask: "Is this surface smooth or rough? Is it soft like a blanket, or hard like a brick?"',
+                        explore: 'In pairs, students trace the green stem line starting at the base soil up to the yellow blossom using their magnifying glasses to check for hairs.',
+                        explain: 'Directly name each structural plant component on the garden whiteboard. Have students practice writing the labels "Stem" and "Leaf" in English.',
+                        elaborate: 'Students use water spritzers on root zones, observing how soil moisture changes color immediately. Explain that roots "drink" this water.',
+                        evaluate: 'Students complete a factual anatomy worksheet drawing, coloring the root area brown, stem green, and leaf emerald, adding simple labels.',
+                        rubric: [
+                            'Student accurately matches labels to Root, Stem, and Leaf',
+                            'Student writes or says one appropriate adjective describing leaf textures'
+                        ]
+                    },
+                    {
+                        title: 'Term 2: Senses & Leaf Aromas',
+                        scienceTarget: 'Cambridge Sci 1.2: Senses in the Garden',
+                        eslTarget: 'Cambridge ESL Stage 1: Phrases for Likes and Dislikes',
+                        station: 'Main Shelf Tier 3 (Lemongrass)',
+                        safety: 'Keep students grouped away from the fish tank during scent sampling. Provide washed, pre-cut lemongrass stalks to prevent accidental leaf cuts.',
+                        vocab: [
+                            { eng: 'Smell', ind: 'Membaui' },
+                            { eng: 'Touch', ind: 'Menyentuh' },
+                            { eng: 'Sweet', ind: 'Manis' },
+                            { eng: 'Sour', ind: 'Asam' }
+                        ],
+                        eq: ['Lemongrass leaf samples', 'Citrus scent jars', 'Tactile cards'],
+                        engage: 'Have students close eyes and pass a bruised lemongrass leaf under their noses. Ask: "Does it smell fresh, citrusy, or like a flower?"',
+                        explore: 'Students rub the leaf with thumb and forefinger to feel its parallel ridges, comparing the dry texture with a smooth acrylic sheet.',
+                        explain: 'Define the phrase structure: "The lemongrass smells..." and "The lemongrass feels...". Scaffold English responses using cards.',
+                        elaborate: 'Match unlabeled scent jars to the live plants using strictly the olfactory sense under the blue canopy structure.',
+                        evaluate: 'Students point out the aromatic plant on the shelf and declare: "I like the lemongrass smell" or "I do not like the lemongrass smell."',
+                        rubric: [
+                            'Correctly connects sensory organs to the correct descriptive verbs',
+                            'Constructs a clean English sentence using like or dislike'
+                        ]
+                    }
+                ]
+            },
+            'g2': {
+                gradeTitle: 'Grade 2 (Stage 2) - Lifecycles, Seeds, & Basic Needs',
+                terms: [
+                    {
+                        title: 'Term 1: Chili Life Cycle Mapping',
+                        scienceTarget: 'Cambridge Sci 2.1: Lifecycles of Flowering Plants',
+                        eslTarget: 'Cambridge ESL Stage 2: Time Connectives (First, Next, Then, Finally)',
+                        station: 'Main Shelf Tier 2 (Chilis)',
+                        safety: 'Strictly prohibit children from touching chilis directly with bare fingers during mapping to avoid eye/skin irritation.',
+                        vocab: [
+                            { eng: 'Seed', ind: 'Biji' },
+                            { eng: 'Seedling', ind: 'Kecambah' },
+                            { eng: 'Flowering', ind: 'Berbunga' },
+                            { eng: 'Fruiting', ind: 'Berbuah' }
+                        ],
+                        eq: ['Life cycle card templates', 'Potted chili seedlings', 'Magnifying lenses'],
+                        engage: 'Show students a tiny chili seed next to a fully mature 40cm chili plant with red chilis on the shelf. Ask: "How does this seed become that plant?"',
+                        explore: 'Compare a 10-day-old chili seedling on the shelf with a mature woody chili plant on Tier 2, counting leaf pairs.',
+                        explain: 'Present the four lifecycle stages. Teach the sequencing markers: First, Next, Then, Finally to link the plant cycles.',
+                        elaborate: 'Students arrange flashcards sequentially directly next to the actual corresponding plants on the shelf.',
+                        evaluate: 'Students present their cycle map: "First, the seed is planted. Next, it grows into a seedling..."',
+                        rubric: [
+                            'Sequences the 4 life cycle stages without structural errors',
+                            'Integrates sequential linkers correctly into the verbal or written summary'
+                        ]
+                    },
+                    {
+                        title: 'Term 2: Plant Requirements & Prepositions',
+                        scienceTarget: 'Cambridge Sci 2.2: What Plants Need',
+                        eslTarget: 'Cambridge ESL Stage 2: Prepositions of Location (On, Above, Below)',
+                        station: 'Main Shelf Tier 2 (Sunlight Slots)',
+                        safety: 'Always maintain structured footpaths. Do not allow students to reach onto higher shelves. Teacher handles upper-tier pots.',
+                        vocab: [
+                            { eng: 'Sunlight', ind: 'Cahaya' },
+                            { eng: 'Above', ind: 'Di atas' },
+                            { eng: 'Below', ind: 'Di bawah' },
+                            { eng: 'Under', ind: 'Di bawah' }
+                        ],
+                        eq: ['Pots on different tiers', 'Lux meters', 'Height record logs'],
+                        engage: 'Show a pale, yellowed seedling kept in a dark cupboard next to a vibrant green chili on the sunlit shelf. Ask: "What is missing?"',
+                        explore: 'Students measure lux readings on Tier 1 (100% direct light) vs Tier 3 (40% shaded light) using indicators.',
+                        explain: 'Connect plant location with resources. Explain that light is needed for chlorophyll production to feed the plant.',
+                        elaborate: 'Students reposition lettuce pots, declaring location using prepositions: "This pot is placed on the middle shelf, below the tomatoes."',
+                        evaluate: 'Students describe a pot\'s location and predict its health based on light availability.',
+                        rubric: [
+                            'Explains that leaves need sunlight to remain green and grow',
+                            'Uses at least three directional prepositions of location accurately'
+                        ]
+                    }
+                ]
+            },
+            'g3': {
+                gradeTitle: 'Grade 3 (Stage 3) - Habitats, Flow, & Forces',
+                terms: [
+                    {
+                        title: 'Term 1: Nila Aquatic Ecosystems',
+                        scienceTarget: 'Cambridge Sci 3.1: Aquatic Ecosystem Balance',
+                        eslTarget: 'Cambridge ESL Stage 3: Informational Paragraph Structure',
+                        station: 'Blue Acrylic Fish Tank (Zone A)',
+                        safety: 'Do not allow students to submerge fingers into the water if chemical testing strips are currently floating inside the tank.',
+                        vocab: [
+                            { eng: 'Oxygen', ind: 'Oksigen' },
+                            { eng: 'Gill', ind: 'Insang' },
+                            { eng: 'Current', ind: 'Arus air' },
+                            { eng: 'Balance', ind: 'Keseimbangan' }
+                        ],
+                        eq: ['pH indicator strips', 'Water temperature probes', 'Paragraph templates'],
+                        engage: 'Observe Nila fish swimming against the outlet pipe stream. Ask: "How does the water stay clear and clean? What happens if the pump stops?"',
+                        explore: 'Measure tank temperature (target: 28-31°C) and dip pH strips, matching color hues against the reference card values.',
+                        explain: 'Define the concept of an ecosystem. The Nila produce waste, bacteria convert it, and plants on shelves filter the water, keeping it healthy.',
+                        elaborate: 'Students examine how the aeration bubble pipe dissolves oxygen into the current to help the Nila breathe.',
+                        evaluate: 'Students write a structured three-sentence factual paragraph: "Nila Tilapia live in fresh water. The water pH is 6.8. The plants filter the water."',
+                        rubric: [
+                            'Calculates if water pH is within the safe range of 6.5-7.2',
+                            'Organizes the factual report with a clear topic sentence and supporting details'
+                        ]
+                    },
+                    {
+                        title: 'Term 2: Water Gravity Loops',
+                        scienceTarget: 'Cambridge Sci 3.2: Gravity & Fluid Motion',
+                        eslTarget: 'Cambridge ESL Stage 3: Imperatives for Lab Instructions',
+                        station: 'Drip Manifold System (Zone C)',
+                        safety: 'Keep students clear of vertical framing during pipe adjustments. Check that electrical cables are completely dry.',
+                        vocab: [
+                            { eng: 'Gravity', ind: 'Gravitasi' },
+                            { eng: 'Flow', ind: 'Aliran' },
+                            { eng: 'Drain', ind: 'Saluran Pembuangan' },
+                            { eng: 'Pull', ind: 'Menarik' }
+                        ],
+                        eq: ['Transparent drainage tubes', 'Colored dye drops', 'Stopwatches'],
+                        engage: 'Add one drop of food-safe dye into the grow bed inlet pipe. Ask: "What force pulls this colored water down into the lower tank?"',
+                        explore: 'Students trace the water path, noting how pump pressure pushes water UP, and gravity pulls it DOWN through the drains.',
+                        explain: 'Teach imperative verbs for instructions: Connect, Pour, Open, Check, Measure. Formulate simple commands.',
+                        elaborate: 'Measure flow speed from the drain. Calculate how gravity eliminates the need for a second pump on the return line.',
+                        evaluate: 'Students write a 3-step guide: "1. Check the pipe connections. 2. Turn on the pump. 3. Watch the water drain."',
+                        rubric: [
+                            'Explains that gravity pulls water downward through the drain pipes',
+                            'Starts each step of their written laboratory protocol with a clear imperative verb'
+                        ]
+                    }
+                ]
+            },
+            'g4': {
+                gradeTitle: 'Grade 4 (Stage 4) - Photosynthesis, Energy, & Pollination',
+                terms: [
+                    {
+                        title: 'Term 1: Solar Energy & Photosynthesis',
+                        scienceTarget: 'Cambridge Sci 4.1: Producers & Energy Flow',
+                        eslTarget: 'Cambridge ESL Stage 4: Cause/Effect Linkers (Because, So, Therefore)',
+                        station: 'Main Shelf Tier 1 (Tomatoes)',
+                        safety: 'Keep Pavers dry during work. Supervise students carefully when retrieving pots from the upper metal frames.',
+                        vocab: [
+                            { eng: 'Energy', ind: 'Energi' },
+                            { eng: 'Photosynthesis', ind: 'Fotosintesis' },
+                            { eng: 'Producer', ind: 'Produsen' },
+                            { eng: 'Absorb', ind: 'Menyerap' }
+                        ],
+                        eq: ['Chlorophyll extraction jars', 'Lux indicators', 'Energy cycle maps'],
+                        engage: 'Have students touch a warm, sunlit tomato leaf. Ask: "How does this leaf trap sunlight? What does it produce with solar energy?"',
+                        explore: 'Students measure light differences between unshaded tomato leaves and shaded mint leaves under the canopy.',
+                        explain: 'Define photosynthesis: Chlorophyll absorbs solar energy to convert carbon dioxide and water into glucose. Plants are primary producers.',
+                        elaborate: 'Trace the energy chain: Sun → Tomato leaves (Producer) → Plant growth. Link to fish current dynamics.',
+                        evaluate: 'Students write a short cycle summary: "The leaf gets light, so it makes food. Therefore, the plant grows healthy fruits."',
+                        rubric: [
+                            'Traces the energy flow from sun to plant biomass',
+                            'Applies cause-and-effect connectives (because, so, therefore) correctly'
+                        ]
+                    },
+                    {
+                        title: 'Term 2: Chili Pollination Mechanics',
+                        scienceTarget: 'Cambridge Sci 4.2: Flower Pollination',
+                        eslTarget: 'Cambridge ESL Stage 4: Direct Quotations & Speech Marks',
+                        station: 'Main Shelf Tier 2 (Chilis)',
+                        safety: 'Never shake plants aggressively. Hand-pollinate gently using small paintbrushes. Keep hands away from eyes.',
+                        vocab: [
+                            { eng: 'Pollen', ind: 'Serbuk Sari' },
+                            { eng: 'Anther', ind: 'Kepala Sari' },
+                            { eng: 'Stigma', ind: 'Kepala Putik' },
+                            { eng: 'Pollinator', ind: 'Penyerbuk' }
+                        ],
+                        eq: ['Fine tip paintbrushes', 'Magnifying insect boxes', 'Direct speech bubble sheets'],
+                        engage: 'Show a tiny yellow flower bud next to a mature chili pod. Ask: "What mechanical step must happen before this flower becomes a spicy chili?"',
+                        explore: 'Students use paintbrushes to gently transfer yellow pollen from anthers to the central sticky stigma on chili blossoms.',
+                        explain: 'Outline pollination. Insects or wind transfer pollen from anther to stigma to fertilize the plant and produce seeds.',
+                        elaborate: 'Identify pollinating insects (bees, hoverflies). Discuss how the black mesh canopy keeps pests out but allows hand-pollination.',
+                        evaluate: 'Students write a comic strip dialog: The bee says, "I will carry your pollen to the next blossom!"',
+                        rubric: [
+                            'Identifies and explains the role of anther and stigma in plant reproduction',
+                            'Uses quotation marks and direct speech punctuation correctly'
+                        ]
+                    }
+                ]
+            },
+            'g5': {
+                gradeTitle: 'Grade 5 (Stage 5) - States of Matter, Evaporation, & Chemistry',
+                terms: [
+                    {
+                        title: 'Term 1: Surabaya Evapotranspiration Rates',
+                        scienceTarget: 'Cambridge Sci 5.1: States of Matter & Phase Changes',
+                        eslTarget: 'Cambridge ESL Stage 5: Comparative & Superlative Forms',
+                        station: 'Drip Manifold & Pot Tiers',
+                        safety: 'Ensure students do not look directly at the intense tropical sun when taking measurements on the upper tiers.',
+                        vocab: [
+                            { eng: 'Evaporation', ind: 'Penguapan' },
+                            { eng: 'Vapor', ind: 'Uap air' },
+                            { eng: 'Transpiration', ind: 'Transpirasi' },
+                            { eng: 'Humidity', ind: 'Kelembaban' }
+                        ],
+                        eq: ['Electronic hygrometers', 'Graduated cylinders', 'Thermometer probes'],
+                        engage: 'Leave a shallow saucer of water on Tier 1 and Tier 3 in the morning. Check at 2:00 PM: "Why did the water on Tier 1 disappear faster?"',
+                        explore: 'Measure humidity and water volume loss in identical containers across different tiers over a 45-minute period.',
+                        explain: 'Heat increases molecular kinetic energy, causing liquid water to evaporate into vapor. Surabaya\'s high humidity slows this down.',
+                        elaborate: 'Explain that transpiration cools leaves through evaporation. Calculate the water needed to replace lost moisture.',
+                        evaluate: 'Students report findings: "Tier 1 had the fastest evaporation because it is the hottest and sunniest tier in the garden."',
+                        rubric: [
+                            'Explains how heat and air movement speed up water evaporation rates',
+                            'Integrates comparative and superlative adjectives correctly in the report'
+                        ]
+                    },
+                    {
+                        title: 'Term 2: Nitrate Biochemical Assays',
+                        scienceTarget: 'Cambridge Sci 5.2: Chemical Reactions & Indicators',
+                        eslTarget: 'Cambridge ESL Stage 5: Present Passive Voice for Processes',
+                        station: 'Aquaponics Filtration Zone',
+                        safety: 'Goggles and gloves are required for the teacher. Students observe chemical color changes safely from a distance on the pavers.',
+                        vocab: [
+                            { eng: 'Reagent', ind: 'Reagen' },
+                            { eng: 'Indicator', ind: 'Indikator' },
+                            { eng: 'Reaction', ind: 'Reaksi kimia' },
+                            { eng: 'Acidic', ind: 'Asam' }
+                        ],
+                        eq: ['Liquid nitrate test reagents', 'Glass test tubes', 'Color-metric scale cards'],
+                        engage: 'Add test reagent drops to clear fish water, watching it turn dark red. Ask: "What is this color reaction revealing about the water?"',
+                        explore: 'Analyze water samples from the fish tank (inlet) vs the root beds (outlet), comparing color intensities against reference cards.',
+                        explain: 'Reagents react with nitrate molecules to create color changes. A lighter color at the outlet proves that plants are removing nitrates.',
+                        elaborate: 'Calculate nitrogen extraction efficiency. Discuss what happens if nitrates build up and the water becomes too acidic.',
+                        evaluate: 'Students write a process report: "Water is collected. Reagent is added. The nitrate concentration is calculated."',
+                        rubric: [
+                            'Uses chemical data to prove that plant roots remove nitrates from water',
+                            'Drafts a scientific process description using the present passive voice correctly'
+                        ]
+                    }
+                ]
+            },
+            'g6': {
+                gradeTitle: 'Grade 6 (Stage 6) - Human Impact, Fair Testing, & Electricity',
+                terms: [
+                    {
+                        title: 'Term 1: Rainwater Collection Audits',
+                        scienceTarget: 'Cambridge Sci 6.1: Human Influence on Ecosystems',
+                        eslTarget: 'Cambridge ESL Stage 6: Persuasive Arguments & Formal Proposals',
+                        station: 'Canopy & Drainage Drains',
+                        safety: 'Ensure students do not climb columns to reach gutters. All measurements are taken from paving level using calculations.',
+                        vocab: [
+                            { eng: 'Harvesting', ind: 'Pemanenan air' },
+                            { eng: 'Runoff', ind: 'Limpasan air' },
+                            { eng: 'Sustainable', ind: 'Berkelanjutan' },
+                            { eng: 'Sovereignty', ind: 'Kemandirian' }
+                        ],
+                        eq: ['Canopy area maps', 'Surabaya rain data logs', 'Persuasive proposal outlines'],
+                        engage: 'Pour water onto the canopy and watch it run into the drains. Ask: "How can we capture this water to survive Surabaya\'s dry season?"',
+                        explore: 'Calculate canopy surface area (Length x Width) and estimate rainwater harvest potential based on average monthly rainfall.',
+                        explain: 'Rainwater harvesting reduces groundwater demand, helping to prevent city ground subsidence and making the school more self-sufficient.',
+                        elaborate: 'Design a first-flush filtration system to remove dust and leaves before rainwater enters the fish tank.',
+                        evaluate: 'Students write a persuasive proposal to the principal, arguing for a rainwater collection setup in the garden.',
+                        rubric: [
+                            'Calculates rainwater collection volume using area and rainfall data',
+                            'Uses persuasive writing techniques (modal verbs, rhetorical questions, formal tone) effectively'
+                        ]
+                    },
+                    {
+                        title: 'Term 2: Fair Testing - Pumice vs Soil',
+                        scienceTarget: 'Cambridge Sci 6.2: Variables & Fair Testing',
+                        eslTarget: 'Cambridge ESL Stage 6: Formal Lab Report Formatting',
+                        station: 'Main Shelf Tiers',
+                        safety: 'Always maintain structured, clean pavers. Avoid soil spills to keep the walking pathways safe.',
+                        vocab: [
+                            { eng: 'Variable', ind: 'Variabel' },
+                            { eng: 'Hypothesis', ind: 'Hipotesis' },
+                            { eng: 'Substrate', ind: 'Media Tanam' },
+                            { eng: 'Constant', ind: 'Konstan' }
+                        ],
+                        eq: ['Volcanic red pumice pots', 'Standard compost soil pots', 'Measuring calipers'],
+                        engage: 'Show two chilis: one grown in volcanic red pumice, the other in dense potting soil. Ask: "How do we prove which media works best?"',
+                        explore: 'Identify test variables. Set up chilis with the same light, water, and pot size, changing only the growing media.',
+                        explain: 'Pumice (batu apung) increases root aeration and drainage; soil holds more nutrients but can compact and rot roots in wet climates.',
+                        elaborate: 'Measure plant height, leaf count, and stem thickness, logging data in a comparison chart.',
+                        evaluate: 'Students write a scientific lab report, outlining the hypothesis, materials, methods, results, and conclusion.',
+                        rubric: [
+                            'Correctly identifies independent, dependent, and controlled variables',
+                            'Writes a complete scientific report following the standard structure'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function selectStageCurriculum(stageId) {
+            document.querySelectorAll('.stage-tab-btn').forEach(btn => {
+                btn.className = "stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-white/5 border-white/5 text-slate-400 hover:text-white hover:bg-white/10";
+                const subSpan = btn.querySelector('span');
+                if (subSpan) subSpan.className = "text-[10px] font-extrabold tracking-wider block text-slate-500";
+            });
+
+            const activeBtn = document.getElementById(`stage-tab-${stageId}`);
+            activeBtn.className = "stage-tab-btn p-3 rounded-2xl border text-left transition-all bg-emerald-500/10 border-emerald-500 text-white";
+            const subSpan = activeBtn.querySelector('span');
+            if (subSpan) subSpan.className = "text-[10px] font-extrabold tracking-wider block text-emerald-400";
+
+            const container = document.getElementById('term-matrix-container');
+            container.innerHTML = '';
+
+            const stageData = fullCurriculumSOE[stageId];
+            if (stageData) {
+                stageData.terms.forEach((term, idx) => {
+                    const card = document.createElement('div');
+                    card.className = "glass-card p-5 rounded-2xl border border-white/5 flex flex-col justify-between hover:border-emerald-500/30 transition-all";
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[9px] font-extrabold text-emerald-400 tracking-wider uppercase bg-emerald-500/10 px-2 py-0.5 rounded-full">${term.title.split(':')[0]}</span>
+                                <span class="text-[10px] text-slate-500 code-font flex items-center gap-1">
+                                    <i class="fa-solid fa-map-pin"></i> ${term.station}
+                                </span>
+                            </div>
+
+                            <h4 class="text-base font-bold text-white leading-snug">${term.title.split(':')[1].trim()}</h4>
+
+                            <div class="space-y-1.5 text-xs">
+                                <div class="flex items-start gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
+                                    <p class="text-slate-300"><strong>Science:</strong> ${term.scienceTarget}</p>
+                                </div>
+                                <div class="flex items-start gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5 flex-shrink-0"></span>
+                                    <p class="text-slate-300"><strong>ESL Language:</strong> ${term.eslTarget}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-white/5 flex justify-between items-center">
+                            <span class="text-[10px] text-slate-500 uppercase font-medium">Cambridge Aligned</span>
+                            <button onclick="openFieldGuide('${stageId}', ${idx})" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 no-print">
+                                <i class="fa-solid fa-book-open"></i> Open Teacher Guide
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function openFieldGuide(stageId, termIdx) {
+            const term = fullCurriculumSOE[stageId].terms[termIdx];
+            if (term) {
+                document.getElementById('guide-term-tag').innerText = term.title.split(':')[0];
+                document.getElementById('guide-lesson-title').innerText = term.title.split(':')[1].trim();
+                document.getElementById('guide-curriculum-codes').innerHTML = `
+                    <div class="flex flex-col gap-1 text-[11px] font-mono mt-1 text-slate-400">
+                        <span><strong>Science Standard:</strong> ${term.scienceTarget}</span>
+                        <span><strong>ESL Standard:</strong> ${term.eslTarget}</span>
+                        <span><strong>Garden Station:</strong> ${term.station}</span>
+                    </div>
+                `;
+
+                document.getElementById('guide-safety').innerText = term.safety;
+
+                const vocabContainer = document.getElementById('guide-vocab');
+                vocabContainer.innerHTML = '';
+                term.vocab.forEach(v => {
+                    const row = document.createElement('div');
+                    row.className = "flex justify-between items-center p-1.5 bg-white/5 rounded text-[11px] border border-white/5";
+                    row.innerHTML = `<span class="font-bold text-white">${v.eng}</span> <span class="text-slate-400 font-medium italic">${v.ind}</span>`;
+                    vocabContainer.appendChild(row);
+                });
+
+                const eqContainer = document.getElementById('guide-eq');
+                eqContainer.innerHTML = '';
+                term.eq.forEach(e => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center gap-1.5";
+                    li.innerHTML = `<i class="fa-solid fa-cube text-emerald-400 text-[10px]"></i> <span>${e}</span>`;
+                    eqContainer.appendChild(li);
+                });
+
+                document.getElementById('guide-engage').innerText = term.engage;
+                document.getElementById('guide-explore').innerText = term.explore;
+                document.getElementById('guide-explain').innerText = term.explain;
+                document.getElementById('guide-elaborate').innerText = term.elaborate;
+                document.getElementById('guide-evaluate').innerText = term.evaluate;
+
+                const rubricContainer = document.getElementById('guide-rubric');
+                rubricContainer.innerHTML = '';
+                term.rubric.forEach(r => {
+                    const chk = document.createElement('label');
+                    chk.className = "flex items-start gap-2 cursor-pointer p-2 rounded bg-slate-950/40 border border-white/5";
+                    chk.innerHTML = `
+                        <input type="checkbox" class="rounded accent-emerald-500 bg-slate-800 border-none mt-0.5 flex-shrink-0">
+                        <span class="text-[11px] text-slate-300 leading-snug">${r}</span>
+                    `;
+                    rubricContainer.appendChild(chk);
+                });
+
+                document.getElementById('field-guide-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeFieldGuide() {
+            document.getElementById('field-guide-modal').classList.add('hidden');
+        }
+
+        // Companion Timer Widget Logic
+        let compTimerInterval = null;
+        let compTimerSeconds = 600; 
+        let isCompTimerRunning = false;
+
+        function updateCompanionTimerDisplay() {
+            const mins = Math.floor(compTimerSeconds / 60);
+            const secs = compTimerSeconds % 60;
+            document.getElementById('companion-timer-display').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleCompanionTimer() {
+            const btn = document.getElementById('comp-timer-btn');
+            if (isCompTimerRunning) {
+                clearInterval(compTimerInterval);
+                btn.innerHTML = `<i class="fa-solid fa-play text-[10px]"></i>`;
+                isCompTimerRunning = false;
+            } else {
+                compTimerInterval = setInterval(() => {
+                    if (compTimerSeconds > 0) {
+                        compTimerSeconds--;
+                        updateCompanionTimerDisplay();
+                    } else {
+                        clearInterval(compTimerInterval);
+                        isCompTimerRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-play text-[10px]"></i>`;
+                        alert("Garden session completed!");
+                    }
+                }, 1000);
+                btn.innerHTML = `<i class="fa-solid fa-pause text-[10px]"></i>`;
+                isCompTimerRunning = true;
+            }
+        }
+
+        function resetCompanionTimer() {
+            clearInterval(compTimerInterval);
+            isCompTimerRunning = false;
+            compTimerSeconds = 600;
+            updateCompanionTimerDisplay();
+            document.getElementById('comp-timer-btn').innerHTML = `<i class="fa-solid fa-play text-[10px]"></i>`;
+        }
+
+        window.onload = function() {
+            highlightZone('aquaponics');
+            selectStageCurriculum('g1');
+            runBioSimulation();
+            runIrrigationCalcs();
+            updateCompanionTimerDisplay();
+
+            if (window.location.search.includes('embed=true')) {
+                const header = document.querySelector('header');
+                if (header) header.style.display = 'none';
+                document.body.style.background = 'transparent';
+                document.body.style.minHeight = 'auto';
+                document.body.classList.remove('pb-12');
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPH Horticultural Club: Strategic Plan Proposal</title>
+  <meta name="description" content="Interactive strategic plan proposal for school leaders to pioneer the IPH Horticultural Club under the Cambridge Primary Science 0097 curriculum.">
+  <link rel="stylesheet" href="./style.css">
+  <!-- Load Confetti from CDN as a reliable browser package fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Glowing Orbs -->
+  <div class="bg-glows">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Header with Slide Progress Tracker -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon" aria-hidden="true">⚛️</div>
+      <div class="logo-text">
+        <h1>IPH Horticultural Club</h1>
+        <p>Upper Primary Plan AY 2026-2027</p>
+      </div>
+    </div>
+
+    <!-- Navigation dots for the proposal sequence -->
+    <nav class="nav-tracker" aria-label="Proposal sequence steps" id="proposal-nav">
+      <button class="tracker-dot active" data-slide="1" data-title="Executive Pitch" aria-label="Go to Slide 1: Executive Pitch" id="nav-dot-1"></button>
+      <button class="tracker-dot" data-slide="2" data-title="Core Pillars" aria-label="Go to Slide 2: Core Pillars" id="nav-dot-2"></button>
+      <button class="tracker-dot" data-slide="3" data-title="Team & Collaboration" aria-label="Go to Slide 3: Team & Collaboration" id="nav-dot-3"></button>
+      <button class="tracker-dot" data-slide="4" data-title="32-Week Curriculum" aria-label="Go to Slide 4: 32-Week Curriculum" id="nav-dot-4"></button>
+      <button class="tracker-dot" data-slide="5" data-title="Session Structure" aria-label="Go to Slide 5: Session Structure" id="nav-dot-5"></button>
+      <button class="tracker-dot" data-slide="6" data-title="Safety Nets" aria-label="Go to Slide 6: Safety Nets" id="nav-dot-6"></button>
+      <button class="tracker-dot" data-slide="7" data-title="Eco-Garden Hub" aria-label="Go to Slide 7: Eco-Garden Hub" id="nav-dot-7"></button>
+      <button class="tracker-dot" data-slide="8" data-title="Board Approval" aria-label="Go to Slide 8: Board Approval" id="nav-dot-8"></button>
+    </nav>
+
+    <div class="header-meta">
+      <span class="highlight-cyan">Grades 4-6 | 10 Students</span>
+    </div>
+  </header>
+
+  <!-- Slide Presentation Container -->
+  <main class="presentation-container" id="presentation-main">
+
+    <!-- SLIDE 1: COVER & EXECUTIVE PITCH -->
+    <section class="slide active" id="slide-1" aria-label="Executive Pitch Cover Slide">
+      <div class="cover-layout">
+        <div class="cover-content">
+          <div class="badge-curriculum">
+            <span>Cambridge Primary Science (0097) Aligned</span>
+          </div>
+          <h2 class="title-glow">IPH Horticultural Club</h2>
+          <p class="subtitle">A focused planting, gardening, and concept training program for Upper Primary students (Grades 4-6) at IPH East.</p>
+          
+          <div class="glass-panel" style="margin-bottom: 2rem;">
+            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-muted);">
+              "This plan outlines a 32-week program for <span class="highlight-gold" style="font-weight:700;">10 selected students</span>, led by Mr. Brian and Ms. Elise, merging active horticultural engineering with Cambridge Primary Science exam concepts."
+            </p>
+          </div>
+
+          <div class="cover-actions">
+            <button class="btn-primary" id="btn-start-review">Begin Proposal Review</button>
+          </div>
+        </div>
+
+        <div class="cover-graphics">
+          <div class="atom-container">
+            <div class="atom-nucleus"></div>
+            <div class="atom-orbit atom-orbit-1" style="--rx: 70deg; --ry: 20deg;">
+              <div class="atom-electron" id="electron-1"></div>
+            </div>
+            <div class="atom-orbit atom-orbit-2" style="--rx: 70deg; --ry: 140deg;">
+              <div class="atom-electron" id="electron-2"></div>
+            </div>
+            <div class="atom-orbit atom-orbit-3" style="--rx: 15deg; --ry: 80deg;">
+              <div class="atom-electron" id="electron-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: VISION, MISSION, AND PILLARS -->
+    <section class="slide" id="slide-2" aria-label="Vision and Mission Pillars">
+      <div class="glass-panel">
+        <h2 class="title-glow">Vision, Mission & Core Values</h2>
+        <p class="subtitle">Aligning the Horticultural Club directly with the educational mission and Christian foundations of IPH Schools.</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+          <div style="background: #ffffff; padding: 1.5rem; border-radius: 4px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0 var(--shadow-color); border-left: 6px solid var(--accent-orange);">
+            <h3 style="font-family: var(--font-title); margin-bottom: 0.5rem; color: var(--text-main); font-weight: 800;">IPH Schools Vision</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;" id="school-vision-text"></p>
+          </div>
+          <div style="background: #ffffff; padding: 1.5rem; border-radius: 4px; border: 2px solid var(--border-color); box-shadow: 3px 3px 0 var(--shadow-color); border-left: 6px solid var(--accent-cyan);">
+            <h3 style="font-family: var(--font-title); margin-bottom: 0.5rem; color: var(--text-main); font-weight: 800;">Club Vision</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;" id="club-vision-text"></p>
+          </div>
+        </div>
+
+        <h3 style="font-family: var(--font-title); font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">Four Pillars of the Club Mission</h3>
+        <div class="grid-4-pillars" id="club-mission-pillars">
+          <!-- Dynamically filled by data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LEADERSHIP, SCHEDULES & COLLABORATION -->
+    <section class="slide" id="slide-3" aria-label="Leadership Team and Schedules">
+      <div class="leadership-layout">
+        <!-- Left Side: Schedules and Collab systems -->
+        <div class="glass-panel">
+          <h2 class="title-glow">Dual-Branch Collaboration</h2>
+          <p class="subtitle">Unified operations across East and West campuses.</p>
+
+          <div class="schedules-section">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; color: var(--text-main);">Campus Schedules</h3>
+            <div class="schedule-tag-container" id="schedules-container">
+              <!-- Dynamically filled -->
+            </div>
+          </div>
+
+          <div class="collab-systems-section">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; color: var(--text-main);">Coordination Systems</h3>
+            <div class="collab-system-list" id="collab-systems-container">
+              <!-- Dynamically filled -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Team Members -->
+        <div class="glass-panel">
+          <h2 class="title-glow">Leadership Team</h2>
+          <p class="subtitle">Click on a teacher to inspect their campus role & responsibilities.</p>
+
+          <div class="team-nodes" id="team-nodes-container" role="list">
+            <!-- Nodes dynamically loaded -->
+          </div>
+
+          <!-- Dynamic Detail Panel for clicked team node -->
+          <div class="team-detail-panel glass-panel" id="team-detail-panel" style="background: #ffffff; border: 2px solid var(--border-color); box-shadow: 4px 4px 0 var(--shadow-color);">
+            <div class="detail-badge-role" id="detail-role">Coordinator</div>
+            <h3 id="detail-name" style="font-family: var(--font-title); font-size: 1.3rem; font-weight: 800;">Teacher Name</h3>
+            <p id="detail-campus" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700; margin-bottom: 0.75rem;">Campus Assignment</p>
+            <ul class="detail-responsibilities" id="detail-responsibilities-list">
+              <!-- List items -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 32-WEEK CURRICULUM EXPLORER -->
+    <section class="slide" id="slide-4" aria-label="Curriculum Explorer">
+      <div class="glass-panel">
+        <div class="curriculum-header">
+          <div>
+            <h2 class="title-glow">Curriculum Timeline</h2>
+            <p class="subtitle" style="margin-bottom: 0;">Explore the academic roadmap across all 32 operational weeks.</p>
+          </div>
+          
+          <div class="search-wrapper">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="curriculum-search" class="search-input" placeholder="Search topics, skills, strands..." aria-label="Search curriculum weeks">
+          </div>
+        </div>
+
+        <!-- Term Tab Navigation -->
+        <div class="term-tabs" id="term-tabs-nav" role="tablist">
+          <button class="term-tab active" data-term="1" role="tab" aria-selected="true" id="term-tab-1">Term 1: Scientific Enquiry</button>
+          <button class="term-tab" data-term="2" role="tab" aria-selected="false" id="term-tab-2">Term 2: Gardening & Water Sampling</button>
+          <button class="term-tab" data-term="3" role="tab" aria-selected="false" id="term-tab-3">Term 3: Contests & Water Filtration</button>
+          <button class="term-tab" data-term="4" role="tab" aria-selected="false" id="term-tab-4">Term 4: Garden Exhibition</button>
+        </div>
+
+        <!-- Grid of Weeks -->
+        <div class="weeks-grid" id="weeks-grid-container" role="feed">
+          <!-- Filled by Javascript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 60-MINUTE SESSION STRUCTURE -->
+    <section class="slide" id="slide-5" aria-label="60-Minute Session Structure">
+      <div class="session-layout">
+        <!-- Left Side: Interactive SVG Timeline Dial -->
+        <div class="dial-graphics glass-panel">
+          <h3 style="font-family: var(--font-title); font-size: 1.3rem; margin-bottom: 1.5rem; text-align: center;">Session Anatomy</h3>
+          
+          <div class="session-toggle-container">
+            <button class="btn-toggle active" id="btn-toggle-odd" data-type="odd">Planting &amp; Garden Lab</button>
+            <button class="btn-toggle" id="btn-toggle-even" data-type="even">Concepts &amp; Past Papers</button>
+          </div>
+
+          <div class="dial-svg-wrapper">
+            <svg class="dial-svg" viewBox="0 0 200 200" id="session-dial-svg">
+              <circle cx="100" cy="100" r="75" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="28"></circle>
+              <!-- Segments rendered dynamically -->
+              <g id="dial-segments-group"></g>
+            </svg>
+            <div class="dial-center-text">
+              <div class="dial-center-title" id="dial-center-minutes">60</div>
+              <div class="dial-center-subtitle">Minutes Total</div>
+            </div>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">Click segments to reveal phase details.</p>
+        </div>
+
+        <!-- Right Side: Step descriptions -->
+        <div class="glass-panel">
+          <h2 class="title-glow">Session Flow (60 Mins)</h2>
+          <p class="subtitle">Every weekly laboratory session strictly follows a structured pedagogical timeline.</p>
+          
+          <div class="timeline-items" id="session-timeline-container" role="list">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SAFETY NETS & RESOURCE MANAGEMENT -->
+    <section class="slide" id="slide-6" aria-label="Safety Nets & Resource Management">
+      <div class="glass-panel">
+        <h2 class="title-glow">Safety Nets & Procedures</h2>
+        <p class="subtitle">Multi-layered safety protocols ensuring absolute operational control and student safety.</p>
+
+        <div class="safety-tabs" role="tablist">
+          <button class="btn-safety-tab active" data-type="physical" role="tab" aria-selected="true" id="safety-tab-1">Physical Resources</button>
+          <button class="btn-safety-tab" data-type="student" role="tab" aria-selected="false" id="safety-tab-2">Student Procedures</button>
+          <button class="btn-safety-tab" data-type="staff" role="tab" aria-selected="false" id="safety-tab-3">Staff Coordination</button>
+        </div>
+
+        <div class="safety-grid" id="safety-cards-container">
+          <!-- Filled by data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SURABAYA ECO-GARDEN HUB & BLUEPRINT -->
+    <section class="slide" id="slide-7" aria-label="Surabaya Eco-Garden Hub & Blueprint">
+      <div class="glass-panel" style="padding: 1.5rem; max-width: 100%; display: flex; flex-direction: column; gap: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--border-color); padding-bottom: 0.75rem;">
+          <div>
+            <h2 class="title-glow" style="margin-bottom: 0.25rem; font-size: 1.8rem;">IPH East Garden Hub: Intan Green Canopy</h2>
+            <p class="subtitle" style="margin-bottom: 0; font-size: 0.85rem;">Interactive engineering console, nitrification bio-load simulator, and crop placement planner.</p>
+          </div>
+          <div>
+            <a href="./intan_green_canopy.html" target="_blank" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem; text-decoration: none; display: inline-block; box-shadow: 2px 2px 0 var(--shadow-color);">
+              Open Full Console ↗
+            </a>
+          </div>
+        </div>
+        <iframe src="./intan_green_canopy.html?embed=true" style="width: 100%; height: 60vh; border: 2px solid var(--border-color); border-radius: 4px; background: #ffffff;" title="Intan Green Canopy Simulator"></iframe>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: FINAL BOARD DECISION & APPROVAL -->
+    <section class="slide" id="slide-8" aria-label="School Board Approval Resolution">
+      <!-- Main Approval Screen -->
+      <div class="glass-panel approval-card" id="approval-card-main">
+        <div class="proposal-icon-header" aria-hidden="true">🧪</div>
+        <h2>Pioneer the Horticultural Club</h2>
+        <p>You have reviewed the core values, synchronization schedules, dual-campus leadership, 32-week curriculum details, and extensive laboratory safety nets.</p>
+        
+        <div class="glass-panel" style="background: #ffffff; border: 2px solid var(--border-color); box-shadow: 3px 3px 0 var(--shadow-color); margin-bottom: 2.5rem; text-align: left;">
+          <h3 style="font-family: var(--font-title); font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-main); font-weight: 800;">Pioneering Request summary:</h3>
+          <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.4rem; font-weight: 500;">
+            <li>Establish the <span class="highlight-cyan">IPH Horticultural Club</span>.</li>
+            <li>Focus on the <span class="highlight-cyan">10 assigned students</span> in Grades 4 to 6.</li>
+            <li>Implement the dual-focus <span class="highlight-cyan">Planting &amp; Theory</span> curriculum.</li>
+            <li>Confirm authority split between <span class="highlight-cyan">Mr. Brian and Ms. Elise</span>.</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Drag-to-Unlock Slider -->
+        <div class="slider-container" id="approve-slider" role="button" aria-label="Slide to approve proposal">
+          <div class="slider-bg-glow" id="slider-glow"></div>
+          <div class="slider-handle" id="slider-handle" tabIndex="0">🧪</div>
+          <span class="slider-text" id="slider-text">SLIDE TO APPROVE CLUB</span>
+        </div>
+      </div>
+
+      <!-- Approved success card (initially hidden) -->
+      <div class="glass-panel approval-card approved-success" id="approval-card-success">
+        <div style="font-size: 4.5rem; margin-bottom: 1rem;">🎉</div>
+        <h2>Proposal Approved!</h2>
+        <h3>IPH Horticultural Club Charter Signed</h3>
+        <p style="margin-bottom: 2rem;">Horticultural Club established under the Cambridge Curriculum for the Academic Year 2026-2027.</p>
+        
+        <div class="charter-steps-list">
+          <h4 style="font-family: var(--font-title); color: var(--text-main); font-weight: 800; font-size: 1.05rem; margin-bottom: 0.75rem;">Next Operational Steps:</h4>
+          <div class="charter-step">
+            <span class="charter-step-check">✓</span>
+            <span>Prep soil starter mixes (Ms. Elise)</span>
+          </div>
+          <div class="charter-step">
+            <span class="charter-step-check">✓</span>
+            <span>Set up mock diagnostic tests &amp; past papers (Mr. Brian)</span>
+          </div>
+          <div class="charter-step">
+            <span class="charter-step-check">✓</span>
+            <span>Log the 10 selected students on the physical leaderboard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Navigation Arrows (Floating) -->
+    <div class="slide-controls">
+      <button class="btn-ctrl" id="btn-prev" aria-label="Previous proposal slide" disabled>←</button>
+      <button class="btn-ctrl" id="btn-next" aria-label="Next proposal slide">→</button>
+    </div>
+
+  </main>
+
+  <!-- Detail Dialog modal for Weeks -->
+  <dialog class="week-dialog" id="week-detail-dialog" aria-labelledby="dialog-title-id">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="dialog-title-id">Week Details</h3>
+      <button class="dialog-close" id="btn-close-dialog" aria-label="Close details">×</button>
+    </div>
+    <div class="dialog-body" id="dialog-body-content">
+      <!-- Injected by JS -->
+    </div>
+  </dialog>
+
+  <!-- Application Logic -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

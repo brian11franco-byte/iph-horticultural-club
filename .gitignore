@@ -1,0 +1,6 @@
+node_modules
+dist
+.history
+.vite
+*.log
+.DS_Store
