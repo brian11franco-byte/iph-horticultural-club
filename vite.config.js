@@ -10,7 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        canopy: resolve(__dirname, 'intan_green_canopy.html')
+        canopy: resolve(__dirname, 'intan_green_canopy.html'),
+        horticultureScoringSheet: resolve(__dirname, 'horticulture_scoring_sheet.html')
       }
     }
   }
